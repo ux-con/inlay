@@ -27,14 +27,26 @@
 </header>
 <main id="content">
 <section class="poster" aria-labelledby="name">
-  <img class="icon" src="img/icon-512.png" alt="" width="512" height="512">
+  <div class="mark" aria-hidden="true"><img src="img/icon-frame.png" alt="" width="512" height="512"></div>
   <h1 class="name" id="name">Inlay</h1>
   <p class="statement">Window tiling for Mac. One canvas per display, shaped by hand and remembered.</p>
 </section>
 
-<section class="band ink split" aria-labelledby="place">
-  <h2 id="place">Every window<br>in its place<span class="tile" aria-hidden="true"></span></h2>
-  <p class="lede">Every window fills its space and none overlap. There are no layouts to learn: you shape the panes by hand, and Inlay remembers them.</p>
+<section class="band ink" aria-labelledby="place">
+  <figure class="demo">
+    <canvas id="inlay-demo" role="img" aria-label="A mock display whose windows tile into panes. Drag across it to draw a new pane, or pick a layout, and the windows snap into place."></canvas>
+    <div class="layouts" role="group" aria-label="Layouts">
+      <button type="button" data-layout="main" aria-pressed="true">Main and stack</button>
+      <button type="button" data-layout="columns" aria-pressed="false">Columns</button>
+      <button type="button" data-layout="grid" aria-pressed="false">Grid</button>
+      <button type="button" data-layout="centered" aria-pressed="false">Centered</button>
+    </div>
+    <figcaption>Try it: drag across the display to draw a pane, or pick a layout.</figcaption>
+  </figure>
+  <div class="split">
+    <h2 id="place">Every window<br>in its place<span class="tile" aria-hidden="true"></span></h2>
+    <p class="lede">Every window fills its space and none overlap. There are no layouts to learn: you shape the panes by hand, and Inlay remembers them.</p>
+  </div>
 </section>
 
 <section class="band" aria-labelledby="what">
@@ -49,15 +61,6 @@
     <div><dt>Keys for everything</dt><dd>Keyboard shortcuts for every action, each one yours to change.</dd></div>
     <div><dt>Undo</dt><dd>Every change can be undone, and one shortcut turns Inlay off at once.</dd></div>
   </dl>
-</section>
-
-<section class="band" aria-labelledby="settings">
-  <h2 class="section-title" id="settings">Your displays, live</h2>
-  <p>Settings shows each display and its panes as they are now. Switch Inlay off for one display and leave the others tiled.</p>
-  <figure class="shot">
-    <img src="img/settings.png" alt="Inlay's settings on the Screens page: a map of two stacked displays and their panes, each with an on switch, above a list of monitors." width="900" height="820" loading="lazy">
-    <figcaption>Settings › Screens</figcaption>
-  </figure>
 </section>
 
 <section class="band" aria-labelledby="keys">
@@ -97,5 +100,6 @@
   <p>© 2026 Meaningless Industries, LLC. Inlay is made by Meaningless Software, a division of Meaningless Industries, LLC.</p>
   <p class="links"><a href="support/">Support</a> <a href="privacy/">Privacy</a> <a href="terms/">Terms</a> <a href="https://meaningless.app/">Meaningless Software</a> <a href="#top">Back to top</a></p>
 </footer>
+<script src="demo.js" defer></script>
 </body>
 </html>

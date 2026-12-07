@@ -36,16 +36,15 @@ nav { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; }
 nav a { font-weight: 600; text-decoration: none; }
 nav a:hover, nav a[aria-current="page"] { text-decoration: underline; }
 
-/* The poster: the icon where the mark sits, then a large gap, then the app's name. */
+/* The poster: the family's square holds Inlay's icon artwork edge to edge (the square is the
+   app's frame, in place of a rounded app tile), then a large gap, then the app's name. */
 .poster { padding: 0 var(--margin) clamp(3rem, 7vw, 6rem); }
-.icon {
-  display: block; width: clamp(6rem, 18vw, 15rem); aspect-ratio: 1;
-  margin: clamp(2rem, 5vw, 4rem) 0 clamp(3rem, 10vw, 10rem) auto;
-}
-.mark { /* the company's mark, kept for pages without the icon */
+.mark {
+  display: grid; place-items: center;
   width: clamp(5rem, 16vw, 14rem); aspect-ratio: 1; border: clamp(.65rem, 1.7vw, 1.5rem) solid;
   margin: clamp(2rem, 5vw, 4rem) 0 clamp(3rem, 10vw, 10rem) auto;
 }
+.mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .poster .statement { margin-top: clamp(1.25rem, 3vw, 2rem); }
 
 h1, h2 { margin: 0; font-family: var(--display); font-weight: 400; letter-spacing: -.075em; }
@@ -102,6 +101,18 @@ li::marker { font-weight: 800; }
 .principles > div { padding: 1.25rem 0; border-top: 1px solid; }
 .principles dt { font-weight: 800; font-size: clamp(1.2rem, 2.2vw, 1.6rem); letter-spacing: -.03em; line-height: 1.15; margin-bottom: .4rem; }
 .principles dd { margin: 0; max-width: 44ch; }
+
+/* The live demo: the ink band's one dominant element, right below the poster. */
+.demo { margin: 0 0 clamp(2.5rem, 6vw, 5rem); }
+.demo canvas { display: block; width: 100%; height: clamp(16rem, 38vw, 30rem); cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; }
+.demo figcaption { font-weight: 600; margin-top: .75rem; }
+.layouts { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.layouts button {
+  font: 600 .95rem/1 var(--body); color: inherit; background: transparent; border: 2px solid currentColor;
+  padding: .6rem .85rem; min-height: 2.75rem; cursor: pointer; border-radius: 0;
+}
+.layouts button:hover { background: rgba(245, 243, 235, .1); }
+.layouts button[aria-pressed="true"] { background: var(--clover); border-color: var(--clover); color: var(--ink); }
 
 /* A real screenshot as the section's one dominant element. */
 .shot { margin: clamp(2rem, 5vw, 3.5rem) 0 0; }
