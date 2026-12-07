@@ -36,15 +36,16 @@ nav { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; }
 nav a { font-weight: 600; text-decoration: none; }
 nav a:hover, nav a[aria-current="page"] { text-decoration: underline; }
 
-/* The poster: the family's square holds Inlay's icon artwork edge to edge (the square is the
-   app's frame, in place of a rounded app tile), then a large gap, then the app's name. */
+/* The poster: the family's square is the app's frame, in place of a rounded app tile. It holds
+   Inlay's own artwork with no tile, on a transparent 512 canvas at 400 px (Mesh's padding), then a
+   large gap, then the app's name. */
 .poster { padding: 0 var(--margin) clamp(3rem, 7vw, 6rem); }
 .mark {
   display: grid; place-items: center;
   width: clamp(5rem, 16vw, 14rem); aspect-ratio: 1; border: clamp(.65rem, 1.7vw, 1.5rem) solid;
   margin: clamp(2rem, 5vw, 4rem) 0 clamp(3rem, 10vw, 10rem) auto;
 }
-.mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mark img, .sq img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .poster .statement { margin-top: clamp(1.25rem, 3vw, 2rem); }
 
 h1, h2 { margin: 0; font-family: var(--display); font-weight: 400; letter-spacing: -.075em; }
