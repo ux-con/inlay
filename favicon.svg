@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The mark: a closed square with an empty center. "Empty with possibility." -->
+  <style>rect{stroke:#161614}@media (prefers-color-scheme:dark){rect{stroke:#f5f3eb}}</style>
+  <rect x="9" y="9" width="46" height="46" fill="none" stroke-width="12"/>
+</svg>
