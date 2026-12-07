@@ -17,20 +17,25 @@
   --measure: 62ch;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.55 var(--body); }
 a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
-.skip { position: absolute; left: -999px; top: .75rem; background: var(--ink); color: var(--paper); padding: .5rem .75rem; z-index: 1; }
+.skip { position: absolute; left: -999px; top: .75rem; background: var(--ink); color: var(--paper); padding: .5rem .75rem; z-index: 30; }
 .skip:focus { left: var(--margin); }
 img { max-width: 100%; height: auto; }
 
-/* Header: compact uppercase wordmark opposite plain navigation, one rule beneath. */
+/* Header: compact uppercase wordmark opposite plain navigation, one rule beneath. Sticky on every
+   page (Connor, 2026-12-06): it stays paper over ink bands, and its 1px rule sits on the margin. */
 header.site {
   display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between;
-  margin: 0 var(--margin); padding-block: 1.5rem; border-bottom: 1px solid;
+  position: sticky; top: 0; z-index: 20;
+  margin: 0; padding: 1.5rem var(--margin);
+  background: linear-gradient(currentColor, currentColor) var(--margin) 100% / calc(100% - 2 * var(--margin)) 1px no-repeat, var(--paper);
 }
+/* On a phone the navigation wraps under the wordmark (a 123 px header at 390), so anchors clear it. */
+@media (max-width: 40rem) { html { scroll-padding-top: 8.5rem; } }
 .wordmark { font-weight: 800; text-transform: uppercase; line-height: .97; letter-spacing: -.025em; text-decoration: none; font-size: 1.05rem; }
 nav { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; }
 nav a { font-weight: 600; text-decoration: none; }
