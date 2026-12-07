@@ -144,3 +144,13 @@ footer.site { margin: 0 var(--margin); padding: 1.5rem 0 2.5rem; border-top: 1px
 footer.site p { margin: 0 0 .4rem; }
 footer.site .links a { margin-right: 1.25rem; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+
+/* No orphans (Connor, 2026-12-06): a word never sits alone on the last line of a paragraph, list
+   item, caption, cell or heading. text-wrap: pretty for running text, balance for headings;
+   no-orphans.js binds the last two words in every browser; pretty alone still leaves some. */
+p, li, dd, dt, figcaption, blockquote, td, th, label, .lede, .statement, .note, .tagline, .motto { text-wrap: pretty; }
+h1, h2, h3, h4, .closing { text-wrap: balance; }
+/* Codes, prices, dates and versions never split across lines: MI-BC-2026.01, $29.99, macOS 14. */
+.nobr { white-space: nowrap; }
+/* Two-word names in a ledger never break around a status on a phone: the status drops below. */
+@media (max-width: 40rem) { .ledger > div { grid-template-columns: 1fr; } }
