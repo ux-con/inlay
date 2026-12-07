@@ -3,7 +3,7 @@
 // moves into it); tap a window to focus it; or pick a layout with the buttons, which the keyboard
 // reaches too. Until someone does any of that, it moves through the layouts on its own.
 // Draws only while on screen; holds still (no glide, no tour) when the reader asks for reduced
-// motion. Plain JS, no libraries; matches mesh.meaningless.app's demo.js.
+// motion. Plain JS, no libraries; matches mesh.meaningless.software's demo.js.
 (() => {
   const canvas = document.getElementById("inlay-demo");
   if (!canvas || !canvas.getContext) return;
