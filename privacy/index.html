@@ -4,26 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inlay Privacy Policy</title>
+<link rel="canonical" href="https://inlay.meaningless.app/privacy/">
+<meta name="theme-color" content="#f5f3eb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Black&display=swap">
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" type="image/png" href="../img/icon-64.png">
 <link rel="apple-touch-icon" href="../img/icon-180.png">
 </head>
-<body>
-<main>
-<header>
-  <picture class="mark"><img src="../img/wordmark-dark.png" alt="Inlay" width="192" height="80"></picture>
-  <div class="maker">MEANINGLESS SOFTWARE</div>
-  <nav><a href="../">Home</a><a href="../support/">Support</a><a href="../terms/">Terms</a></nav>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
+<header class="site">
+  <a class="wordmark" href="https://meaningless.app/">Meaningless<br>Software</a>
+  <nav aria-label="Main">
+    <a href="../">Inlay</a>
+    <a href="../support/">Support</a>
+    <a href="../privacy/" aria-current="page">Privacy</a>
+    <a href="../terms/">Terms</a>
+  </nav>
 </header>
-
+<main id="content" class="page">
 <h1>Privacy Policy</h1>
-<p class="dim">Effective 6 December 2026</p>
+<p class="note">Effective 6 December 2026</p>
 
-<div class="card">
-  <p><strong>The short version: Inlay collects nothing.</strong> It has no accounts, no analytics, no advertising and no tracking. It contains no networking code at all: nothing Inlay sees on your Mac is sent to us or to anyone else.</p>
-</div>
+<p><strong>The short version: Inlay collects nothing.</strong> It has no accounts, no analytics, no advertising and no tracking. It contains no networking code at all: nothing Inlay sees on your Mac is sent to us or to anyone else.</p>
 
-<h2>The permissions Inlay asks for</h2>
+<h2 class="section-title">The permissions Inlay asks for</h2>
 <ul>
   <li><strong>Accessibility (required).</strong> macOS only lets an app move and resize other apps' windows with this permission, which every window manager needs. Inlay uses it to see where windows are, to move and resize them into your layout, to focus the window you point at or click, and to recognize its own keyboard shortcuts and mouse gestures. You grant it in System Settings › Privacy &amp; Security › Accessibility, and you can turn it off there at any time.</li>
   <li><strong>Screen Recording (optional).</strong> Only for pictures of windows that Inlay shows you itself. These are the cards on the shelf, the stand-ins shown while you resize, and a copy of a system prompt that has ended up behind other windows. Pictures are small and kept in memory only while they are shown, for example until a window leaves the shelf. They are never saved to disk and never leave your Mac. Without this permission, the shelf shows each app's icon, windows wait until you let go to resize, and everything else works.</li>
@@ -31,7 +38,7 @@
 </ul>
 <p>Inlay does not ask for your camera, microphone, location, contacts, calendars or photos, and it does not open your documents.</p>
 
-<h2>What Inlay reads, and why</h2>
+<h2 class="section-title">What Inlay reads, and why</h2>
 <p>To arrange your windows, Inlay reads, on your Mac:</p>
 <ul>
   <li>Where each window is and how big it is, which app it belongs to, and its title. The title is only to label it in Inlay's own menu and on the shelf.</li>
@@ -41,8 +48,8 @@
 </ul>
 <p>All of this is used as it happens and stays on your Mac.</p>
 
-<h2>What stays on your Mac</h2>
-<p>Inlay keeps these in its own folder on your Mac (<span class="dim">~/Library/Application Support/Inlay 2</span>, or inside the app's own container for the Mac App Store edition):</p>
+<h2 class="section-title">What stays on your Mac</h2>
+<p>Inlay keeps these in its own folder on your Mac (<span class="path">~/Library/Application Support/Inlay 2</span>, or inside the app's own container for the Mac App Store edition):</p>
 <ul>
   <li>Your settings</li>
   <li>The layouts it remembers: for each display and the apps on it, how the panes were shaped. Apps are named by their identifier (for example com.apple.Safari). No window titles or content are saved.</li>
@@ -53,16 +60,18 @@
 <p>Inlay also writes diagnostic lines to your Mac's own system log, the way most apps do: the names of apps it moved, window numbers and positions. That log stays on your Mac and macOS clears it on its own schedule.</p>
 <p>Deleting Inlay and its folder removes all of it. See <a href="../support/#uninstall">how to uninstall</a>.</p>
 
-<h2>Differences between editions</h2>
+<h2 class="section-title">Differences between editions</h2>
 <table>
-  <tr><th>Edition</th><th>What is different</th></tr>
-  <tr><td>Mac App Store</td><td>Bought through Apple. We do not receive your name, Apple Account or payment details. Apple's handling of them is covered by Apple's privacy policy. Inlay's files live inside its sandbox container.</td></tr>
-  <tr><td><a href="https://burrow.meaningless.app/">Burrow</a>, and direct from Meaningless Software</td><td>When Burrow is running, Inlay and Burrow exchange short messages on your Mac only, such as whether the menu bar icon shows or which permissions are granted. If you ask Burrow for logs, Inlay copies its own log lines from the last day into a file on your Mac (~/Library/Logs/Burrow/Apps) for you to look at or send. Nothing is sent anywhere unless you send it. Purchasing and licensing for these editions are not yet available. This policy will say what they involve before they are.</td></tr>
-  <tr><td>Setapp</td><td>Setapp's own framework is included and reports to Setapp that the app is used, as Setapp's membership requires. That is covered by Setapp's privacy policy. Inlay itself sends nothing.</td></tr>
+  <thead><tr><th scope="col">Edition</th><th scope="col">What is different</th></tr></thead>
+  <tbody>
+  <tr><th scope="row">Mac App Store</th><td>Bought through Apple. We do not receive your name, Apple Account or payment details. Apple's handling of them is covered by Apple's privacy policy. Inlay's files live inside its sandbox container.</td></tr>
+  <tr><th scope="row"><a href="https://burrow.meaningless.app/">Burrow</a>, and direct from Meaningless Software</th><td>When Burrow is running, Inlay and Burrow exchange short messages on your Mac only, such as whether the menu bar icon shows or which permissions are granted. If you ask Burrow for logs, Inlay copies its own log lines from the last day into a file on your Mac (~/Library/Logs/Burrow/Apps) for you to look at or send. Nothing is sent anywhere unless you send it. Purchasing and licensing for these editions are not yet available. This policy will say what they involve before they are.</td></tr>
+  <tr><th scope="row">Setapp</th><td>Setapp's own framework is included and reports to Setapp that the app is used, as Setapp's membership requires. That is covered by Setapp's privacy policy. Inlay itself sends nothing.</td></tr>
+  </tbody>
 </table>
-<p class="dim">These editions are on their way. Each one is described here as it will work, and this page will be updated if that changes.</p>
+<p class="note">These editions are on their way. Each one is described here as it will work, and this page will be updated if that changes.</p>
 
-<h2>What we do not do</h2>
+<h2 class="section-title">What we do not do</h2>
 <ul>
   <li>We do not collect personal information</li>
   <li>We do not collect usage data, diagnostics or crash reports ourselves</li>
@@ -71,22 +80,24 @@
 </ul>
 <p>If you have chosen to share analytics with app developers in your Mac's settings, Apple may provide anonymous crash information for the Mac App Store edition. That is controlled by you, in System Settings › Privacy &amp; Security › Analytics &amp; Improvements.</p>
 
-<h2>Children</h2>
+<h2 class="section-title">This website</h2>
+<p>inlay.meaningless.app sets no cookies, runs no analytics and has no forms. Its typeface, Archivo, loads from Google Fonts, so your browser contacts Google when you visit, as described in <a href="https://developers.google.com/fonts/faq/privacy">Google's Fonts privacy FAQ</a>. The site is hosted on GitHub Pages; GitHub may record visitors' IP addresses for security, as described in the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
+
+<h2 class="section-title">Children</h2>
 <p>Inlay does not collect information from anyone, including children.</p>
 
-<h2>If you contact us</h2>
+<h2 class="section-title">If you contact us</h2>
 <p>If you write to us for support, we see what you send us and use it only to answer you. An email stays between you and us; a report opened on GitHub is public, so leave out anything you would not want seen there.</p>
 
-<h2>Changes</h2>
+<h2 class="section-title">Changes</h2>
 <p>If this policy changes, the new version will be posted on this page with a new date.</p>
 
-<h2>Contact</h2>
+<h2 class="section-title">Contact</h2>
 <p>Questions about this policy: <a href="mailto:inlay@meaningless.app">inlay@meaningless.app</a>.</p>
-
-<footer>
-  © 2026 Meaningless Industries, LLC. Inlay is made by Meaningless Software, a division of Meaningless Industries, LLC.<br>
-  Mac and macOS are trademarks of Apple Inc.
-</footer>
 </main>
+<footer class="site">
+  <p>© 2026 Meaningless Industries, LLC. Inlay is made by Meaningless Software, a division of Meaningless Industries, LLC.</p>
+  <p class="links"><a href="../">Inlay</a> <a href="https://meaningless.app/">Meaningless Software</a> <a href="#top">Back to top</a></p>
+</footer>
 </body>
 </html>

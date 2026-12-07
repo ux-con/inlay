@@ -5,63 +5,97 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inlay: Window Tiling for Mac</title>
 <meta name="description" content="Inlay keeps your Mac's windows in panes: one canvas per display, shaped by hand and remembered, plus a shelf for the windows you're not using.">
+<link rel="canonical" href="https://inlay.meaningless.app/">
+<meta name="theme-color" content="#f5f3eb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Black&display=swap">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/png" href="img/icon-64.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 </head>
-<body>
-<main>
-<header>
-  <picture class="mark"><img src="img/wordmark-dark.png" alt="Inlay" width="192" height="80"></picture>
-  <div class="maker">MEANINGLESS SOFTWARE</div>
-  <div class="sub">Window tiling for Mac</div>
-  <nav><a href="support/">Support</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a></nav>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
+<header class="site">
+  <a class="wordmark" href="https://meaningless.app/">Meaningless<br>Software</a>
+  <nav aria-label="Main">
+    <a href="./" aria-current="page">Inlay</a>
+    <a href="support/">Support</a>
+    <a href="privacy/">Privacy</a>
+    <a href="terms/">Terms</a>
+  </nav>
 </header>
+<main id="content">
+<section class="poster" aria-labelledby="name">
+  <img class="icon" src="img/icon-512.png" alt="" width="512" height="512">
+  <h1 class="name" id="name">Inlay</h1>
+  <p class="statement">Window tiling for Mac. One canvas per display, shaped by hand and remembered.</p>
+</section>
 
-<p>Inlay keeps your windows in panes. Every display gets one canvas, every window fills its space, and none overlap. You shape the layout by hand, and Inlay remembers it.</p>
+<section class="band ink split" aria-labelledby="place">
+  <h2 id="place">Every window<br>in its place<span class="tile" aria-hidden="true"></span></h2>
+  <p class="lede">Every window fills its space and none overlap. There are no layouts to learn: you shape the panes by hand, and Inlay remembers them.</p>
+</section>
 
-<div class="card">
-  <p><strong>No layouts to learn.</strong> Drag a window onto another to dock it beside, above or below it, or to swap the two. Drag the edge between two windows to resize both. When an app opens, it finds a place; when it closes, its neighbors take the room.</p>
-</div>
+<section class="band" aria-labelledby="what">
+  <h2 class="section-title" id="what">What it does</h2>
+  <dl class="principles">
+    <div><dt>Drag to arrange</dt><dd>Drag a window onto another to dock it beside, above or below it, or to swap the two. Drag the edge between two windows to resize both.</dd></div>
+    <div><dt>Windows find a place</dt><dd>When an app opens, its window joins the layout. When it closes, its neighbors take the room.</dd></div>
+    <div><dt>Remembered</dt><dd>One canvas per display, shaped by hand and remembered for the apps you use together.</dd></div>
+    <div><dt>The shelf</dt><dd>Put a window aside without closing it, and bring it back with a click.</dd></div>
+    <div><dt>Stacks and floating</dt><dd>Several windows can share one pane. Float any window above the layout, or keep an app floating for good.</dd></div>
+    <div><dt>Focus you can see</dt><dd>A focus ring, a spotlight, and focus that can follow your pointer.</dd></div>
+    <div><dt>Keys for everything</dt><dd>Keyboard shortcuts for every action, each one yours to change.</dd></div>
+    <div><dt>Undo</dt><dd>Every change can be undone, and one shortcut turns Inlay off at once.</dd></div>
+  </dl>
+</section>
 
-<ul>
-  <li>One canvas per display, shaped by hand and remembered for the apps you use together</li>
-  <li>The shelf: put a window aside without closing it, and bring it back with a click</li>
-  <li>Stacks: several windows sharing one pane, one click to the next</li>
-  <li>Float any window above the layout, or keep an app floating for good</li>
-  <li>A focus ring, a spotlight, and focus that can follow your pointer</li>
-  <li>Keyboard shortcuts for everything, every one of them yours to change</li>
-  <li>Undo for every change, and one shortcut to turn Inlay off at once</li>
-</ul>
+<section class="band" aria-labelledby="settings">
+  <h2 class="section-title" id="settings">Your displays, live</h2>
+  <p>Settings shows each display and its panes as they are now. Switch Inlay off for one display and leave the others tiled.</p>
+  <figure class="shot">
+    <img src="img/settings.png" alt="Inlay's settings on the Screens page: a map of two stacked displays and their panes, each with an on switch, above a list of monitors." width="900" height="820" loading="lazy">
+    <figcaption>Settings › Screens</figcaption>
+  </figure>
+</section>
 
-<div class="shots">
-  <figure><img src="img/menu.png" alt="Inlay's menu: a welcome card, a map of both displays and their windows, and quick buttons" width="324" height="753"><figcaption>The menu: your displays, live</figcaption></figure>
-  <figure><img src="img/shelf.png" alt="The shelf: a strip down the screen's edge holding windows set aside" width="136" height="552"><figcaption>The shelf</figcaption></figure>
-  <figure class="wide"><img src="img/settings.png" alt="Inlay's settings, on the Screens page" width="900" height="820"><figcaption>Settings</figcaption></figure>
-  <figure class="wide"><img src="img/keys.png" alt="Every keyboard shortcut on one sheet" width="900" height="820"><figcaption>Every shortcut on one sheet</figcaption></figure>
-</div>
+<section class="band" aria-labelledby="keys">
+  <h2 class="section-title" id="keys">Every shortcut on one sheet</h2>
+  <p>Settings › Keys lists them all, and each one can be changed. The defaults use <kbd>⌥⇧⌘</kbd>, so they stay out of your apps' way.</p>
+  <figure class="shot">
+    <img src="img/keys.png" alt="Inlay's Keys page: every keyboard shortcut grouped under Main, General, Focus, Move, Window and Monitor, with the essentials listed below." width="900" height="820" loading="lazy">
+    <figcaption>Settings › Keys</figcaption>
+  </figure>
+</section>
 
-<h2>Requirements</h2>
-<ul>
-  <li>macOS 14 Sonoma or later</li>
-  <li>Apple silicon or Intel (one universal app)</li>
-  <li>The Accessibility permission, which every window manager needs to move other apps' windows (see <a href="privacy/">Privacy</a>)</li>
-</ul>
+<section class="band" aria-labelledby="get">
+  <h2 class="section-title" id="get">Get Inlay</h2>
+  <dl class="ledger">
+    <div><dt>Mac App Store</dt><dd class="status">Coming soon</dd></div>
+    <div><dt><a href="https://burrow.meaningless.app/">Burrow</a></dt><dd class="status">Coming soon</dd><dd class="what">With every Meaningless Software app.</dd></div>
+    <div><dt>Direct from Meaningless Software</dt><dd class="status">Coming soon</dd></div>
+    <div><dt>Setapp</dt><dd class="status">Coming soon</dd></div>
+  </dl>
+  <h2 class="section-title">Requirements</h2>
+  <ul>
+    <li>macOS 14 Sonoma or later</li>
+    <li>Apple silicon or Intel (one universal app)</li>
+    <li>The Accessibility permission, which every window manager needs to move other apps' windows (see <a href="privacy/">Privacy</a>)</li>
+  </ul>
+</section>
 
-<h2>Get Inlay</h2>
-<ul>
-  <li><strong>Mac App Store:</strong> coming soon</li>
-  <li><strong><a href="https://burrow.meaningless.app/">Burrow</a>:</strong> with every Meaningless Software app, coming soon</li>
-  <li><strong>Direct from Meaningless Software:</strong> coming soon</li>
-  <li><strong>Setapp:</strong> coming soon</li>
-</ul>
-
-<p class="dim">Works entirely on your Mac. Collects no data.</p>
-
-<footer>
-  © 2026 Meaningless Industries, LLC. Inlay is made by Meaningless Software, a division of Meaningless Industries, LLC.<br>
-  Mac and macOS are trademarks of Apple Inc.
-</footer>
+<section class="band ink split" aria-labelledby="nothing">
+  <h2 id="nothing">Collects<br>nothing.</h2>
+  <div>
+    <p class="lede">Inlay works entirely on your Mac. No accounts, no analytics, no tracking.</p>
+    <p><a class="go" href="privacy/">Read the privacy policy</a></p>
+  </div>
+</section>
 </main>
+<footer class="site">
+  <p>© 2026 Meaningless Industries, LLC. Inlay is made by Meaningless Software, a division of Meaningless Industries, LLC.</p>
+  <p class="links"><a href="support/">Support</a> <a href="privacy/">Privacy</a> <a href="terms/">Terms</a> <a href="https://meaningless.app/">Meaningless Software</a> <a href="#top">Back to top</a></p>
+</footer>
 </body>
 </html>

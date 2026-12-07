@@ -4,26 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inlay Support</title>
+<link rel="canonical" href="https://inlay.meaningless.app/support/">
+<meta name="theme-color" content="#f5f3eb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Black&display=swap">
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" type="image/png" href="../img/icon-64.png">
 <link rel="apple-touch-icon" href="../img/icon-180.png">
 </head>
-<body>
-<main>
-<header>
-  <picture class="mark"><img src="../img/wordmark-dark.png" alt="Inlay" width="192" height="80"></picture>
-  <div class="maker">MEANINGLESS SOFTWARE</div>
-  <nav><a href="../">Home</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a></nav>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
+<header class="site">
+  <a class="wordmark" href="https://meaningless.app/">Meaningless<br>Software</a>
+  <nav aria-label="Main">
+    <a href="../">Inlay</a>
+    <a href="../support/" aria-current="page">Support</a>
+    <a href="../privacy/">Privacy</a>
+    <a href="../terms/">Terms</a>
+  </nav>
 </header>
-
+<main id="content" class="page">
 <h1>Support</h1>
 
-<div class="card">
-  <p><strong>Get in touch.</strong> For a question, a problem or a request, write to <a href="mailto:inlay@meaningless.app">inlay@meaningless.app</a>, or <a href="https://github.com/ux-con/inlay/issues">open a report on GitHub</a>. Say which version of Inlay you have (Settings › System › About) and which version of macOS, and what you were doing when it happened.</p>
-  <p class="dim">Reports on GitHub are public, so leave out anything private, such as window titles you would rather not share.</p>
-</div>
+<p><strong>Get in touch.</strong> For a question, a problem or a request, write to <a href="mailto:inlay@meaningless.app">inlay@meaningless.app</a>, or <a href="https://github.com/ux-con/inlay/issues">open a report on GitHub</a>. Say which version of Inlay you have (Settings › System › About) and which version of macOS, and what you were doing when it happened.</p>
+  <p class="note">Reports on GitHub are public, so leave out anything private, such as window titles you would rather not share.</p>
 
-<h2>Inlay isn't moving my windows</h2>
+<h2 class="section-title">Inlay isn't moving my windows</h2>
 <ul>
   <li>Inlay needs the Accessibility permission. Open its menu: if it says Accessibility with a Grant access button, press it, then turn Inlay on in System Settings › Privacy &amp; Security › Accessibility.</li>
   <li>If Inlay is already on in that list but still can't move windows, which can happen after an update, select it, remove it with the minus button, and add it again.</li>
@@ -31,10 +38,10 @@
   <li>Inlay stands aside while Mission Control is open, while the screen is locked, and while another window manager such as Amethyst is running. Its menu says so, and offers to take over.</li>
 </ul>
 
-<h2>A window won't fit, or keeps its own size</h2>
+<h2 class="section-title">A window won't fit, or keeps its own size</h2>
 <p>Some apps refuse to go below a certain size, or have a fixed size. Inlay learns this and gives them the room they need, making their neighbors smaller. Dialogs and small windows are left floating on purpose. Float any window with the Float button at the top of it, and put it back with Tile.</p>
 
-<h2>Where did my window go?</h2>
+<h2 class="section-title">Where did my window go?</h2>
 <ul>
   <li><strong>On the shelf.</strong> A window put on the shelf is minimized. The shelf runs down one edge of the screen. If it's tucked away, point at that edge, or press <kbd>⌥⇧⌘D</kbd>. Click the window to bring it back into the layout.</li>
   <li><strong>Floating behind.</strong> Tile all windows (<kbd>⌥⇧⌘A</kbd>) brings every window you can see back into the layout.</li>
@@ -42,37 +49,36 @@
   <li>Every change can be undone: <kbd>⌥⇧⌘U</kbd>, or Undo in the menu.</li>
 </ul>
 
-<h2>Keyboard shortcuts</h2>
+<h2 class="section-title">Keyboard shortcuts</h2>
 <p>Settings › Keys lists every shortcut on one sheet, and each one can be changed. If a shortcut does nothing, another app or macOS itself may already use it. Pick a different one there.</p>
 <p>To turn Inlay off at once, press <kbd>⇧⌘⎋</kbd>. Everything stays where it is.</p>
 
-<h2>Pictures of windows on the shelf</h2>
+<h2 class="section-title">Pictures of windows on the shelf</h2>
 <p>The shelf shows a picture of each window if Inlay has the Screen Recording permission (System Settings › Privacy &amp; Security › Screen &amp; System Audio Recording). Without it, it shows each app's icon. The pictures never leave your Mac. See <a href="../privacy/">Privacy</a>.</p>
 
-<h2>Using it alongside other window tools</h2>
+<h2 class="section-title">Using it alongside other window tools</h2>
 <p>Two window managers moving the same windows fight each other. Inlay notices Amethyst and similar tools and offers to take over. If macOS's own tiling is on (dragging a window to the screen's edge), Inlay's menu shows a switch to turn it off.</p>
 
-<h2 id="uninstall">Uninstalling</h2>
+<h2 class="section-title" id="uninstall">Uninstalling</h2>
 <p>If you installed Inlay with <a href="https://burrow.meaningless.app/">Burrow</a>, remove it from Burrow, which does all of this for you. Otherwise:</p>
 <ol>
   <li>Bring back any windows on the shelf. Shelved windows are minimized. If you forget, they are in the right-hand end of the Dock.</li>
   <li>Turn off Open at login in Settings › System › General.</li>
   <li>Choose Quit in Inlay's menu, then move Inlay from Applications to the Trash.</li>
   <li>In System Settings › Privacy &amp; Security, remove Inlay from Accessibility and from Screen &amp; System Audio Recording.</li>
-  <li>To remove its settings too, delete the folder <span class="dim">~/Library/Application Support/Inlay 2</span> and the file <span class="dim">~/Library/Preferences/com.rabbithole.inlay2.plist</span>. The Mac App Store edition keeps them in its folder in <span class="dim">~/Library/Containers</span> instead.</li>
+  <li>To remove its settings too, delete the folder <span class="path">~/Library/Application Support/Inlay 2</span> and the file <span class="path">~/Library/Preferences/com.rabbithole.inlay2.plist</span>. The Mac App Store edition keeps them in its folder in <span class="path">~/Library/Containers</span> instead.</li>
 </ol>
 
-<h2>Refunds</h2>
+<h2 class="section-title">Refunds</h2>
 <ul>
   <li>Mac App Store: refunds are handled by Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
   <li>Setapp: through your Setapp membership.</li>
   <li>Burrow or direct: see <a href="../terms/">Terms</a>.</li>
 </ul>
-
-<footer>
-  © 2026 Meaningless Industries, LLC. Inlay is made by Meaningless Software, a division of Meaningless Industries, LLC.<br>
-  Mac and macOS are trademarks of Apple Inc.
-</footer>
 </main>
+<footer class="site">
+  <p>© 2026 Meaningless Industries, LLC. Inlay is made by Meaningless Software, a division of Meaningless Industries, LLC.</p>
+  <p class="links"><a href="../">Inlay</a> <a href="https://meaningless.app/">Meaningless Software</a> <a href="#top">Back to top</a></p>
+</footer>
 </body>
 </html>
