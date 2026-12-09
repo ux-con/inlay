@@ -140,6 +140,7 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
     trail: true,                    // his path underground: a faint circle from the old hole to the new one
     loopChance: 0.4,                // of a loop on the way
     ping: true,                     // words his shadow runs into give a little hop (Connor)
+    bonkChance: 0.3,                // ...and the first bump of a trip leaves him dizzy 30% of the time: up next with his X eyes (Connor)
     flipPauseMs: 750,               // the empty hole, before he comes out the other side
     flipEveryMs: [22000, 45000],
     partyChance: 1 / 6,             // of a triple-click
@@ -301,11 +302,12 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
     const rel = (e, weight) => { const b = e.getBoundingClientRect(); return { x: b.left - r.left, y: b.top - r.top, w: b.width, h: b.height, weight }; };
     // Fixed and sticky things (a header, a cookie bar, a chat window) would hide him: they count ten times over.
     const floaters = [...document.body.children, ...document.querySelectorAll('[data-nobody-avoid]')].filter((e) => {
-      if (e === box || e.contains(box)) return false;
+      if (e === box || e.contains(box) || /(^|\s)nobody-/.test(e.className)) return false;   // his own layers (the trail canvas)
+      const fb = e.getBoundingClientRect(); if (fb.width * fb.height > innerWidth * innerHeight * 0.5) return false;   // a see-through overlay
       const cs = getComputedStyle(e); return (cs.position === 'fixed' || cs.position === 'sticky') && cs.display !== 'none' && cs.visibility !== 'hidden';
     });
     const avoid = [...sec.querySelectorAll(AVOID)].filter((e) => !box.contains(e) && !e.closest('.nobody-quads')).map((e) => rel(e, 1))
-      .concat(floaters.map((e) => rel(e, 10)));
+      .concat(texts(sec, r), painted(sec, r), floaters.map((e) => rel(e, 10)));
     // Out toward the section's edges (Connor: "less central … closer to the outer edges"): every px between
     // him and his quarter's outer side, and its outer top or bottom, counts against a spot, so he settles in
     // toward the corner unless that would cover text. (This replaced a pull toward the text you're reading.)
@@ -313,27 +315,59 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
       const ex = q[1] === 'l' ? art.x : r.width - art.x - art.w, ey = q[0] === 't' ? art.y - top : bot - art.y - art.h;
       return (Math.max(0, ex) + Math.max(0, ey)) * C.edgePull * s;
     };
+    // He never comes up over text or anything else on the page (Connor, 2026-12-09: "avoid it completely"): only
+    // a spot that touches nothing counts, the nearest the edges of those wins. None on screen in this section: null,
+    // and he stays down until there is one.
     let best = null;
+    const last = lastQuad.get(sec); if (last) choices.push(last);
     for (const q of choices) {
       const pl = Math.random() < C.wallChance ? (q[1] === 'l' ? 'left' : 'right') : q[0] === 't' ? 'ceiling' : 'floor';
       const [a0, b0, a1, b1] = GEO[pl].art;
       const [x0, x1] = q[1] === 'l' ? [0, midX] : [midX, r.width], [y0, y1] = q[0] === 't' ? [top, midY] : [midY, bot];
-      for (let i = 0; i < 32; i++) {
+      for (let i = 0; i < 48; i++) {
         const x = span(x0, x1), y = span(y0, y1);
         const art = { x: x + a0 * s, y: y + b0 * s, w: (a1 - a0) * s, h: (b1 - b0) * s };   // where he and the hole are drawn
-        let score = 0, hidden = false;
-        for (const a of avoid) {
-          const o = Math.max(0, Math.min(art.x + art.w, a.x + a.w) - Math.max(art.x, a.x)) * Math.max(0, Math.min(art.y + art.h, a.y + a.h) - Math.max(art.y, a.y));
-          score += o * a.weight; if (o && a.weight > 1) hidden = true;
-        }
-        score += edge(art, q, top, bot);
-        if (!best || score < best.score) best = { x, y, q, pl, score, hidden };
+        const m = 2 * s;                          // a little air between him and the nearest word
+        if (art.y < top || art.y + art.h > bot || avoid.some((a) => art.x - m < a.x + a.w && a.x < art.x + art.w + m && art.y - m < a.y + a.h && a.y < art.y + art.h + m)) continue;
+        const score = edge(art, q, top, bot);
+        if (!best || score < best.score) best = { x, y, q, pl, score };
       }
-      if (!best.hidden) break;                    // this quarter has a spot nothing floats over
+      if (best) break;                            // this quarter has a clear spot
     }
+    if (!best) return null;
     lastQuad.set(sec, best.q);
     if (C.debug) quads(sec, top, bot, best.q);
     return { x: best.x + GEO[best.pl].hx * s, y: best.y + GEO[best.pl].hy * s, p: best.pl, q: best.q };
+  }
+  // Every line of text in `sec`, as boxes in sec's own px (text sitting loose in a div counts too, not only p, li …).
+  function texts(sec, r) {
+    const out = [], w = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT, { acceptNode: (n) =>
+      /\S/.test(n.data) && n.parentElement && !n.parentElement.closest('.nobody-t, .nobody-quads, script, style') ? 1 : 2 });
+    const range = document.createRange();
+    for (let n; (n = w.nextNode());) {
+      range.selectNodeContents(n);
+      for (const b of range.getClientRects()) if (b.width && b.height) out.push({ x: b.left - r.left, y: b.top - r.top, w: b.width, h: b.height, weight: 1 });
+    }
+    return out;
+  }
+  // Everything else you can see in `sec` (Connor: "or other elements … he needs to find a blank area"): media and
+  // fields, and any box with a fill, border or shadow (a card, a rule, a key). A wrapper that fills most of the
+  // section is the ground he's on, not a thing on it.
+  function painted(sec, r) {
+    const out = [], whole = r.width * r.height * 0.6;
+    for (const e of sec.querySelectorAll('*')) {
+      if (box.contains(e) || e.closest('.nobody-t, .nobody-quads')) continue;
+      const b = e.getBoundingClientRect();
+      if (!b.width || !b.height || b.width * b.height > whole) continue;
+      const cs = getComputedStyle(e);
+      if (cs.visibility === 'hidden' || +cs.opacity === 0) continue;
+      const bg = cs.backgroundColor.match(/[\d.]+/g);
+      const seen = /^(IMG|SVG|VIDEO|CANVAS|IFRAME|PICTURE|HR|INPUT|TEXTAREA|SELECT|BUTTON|OBJECT|EMBED)$/i.test(e.tagName)
+        || (bg && (bg.length < 4 || +bg[3] > 0)) || cs.backgroundImage !== 'none' || cs.boxShadow !== 'none'
+        || ['Top', 'Right', 'Bottom', 'Left'].some((k) => parseFloat(cs['border' + k + 'Width']) > 0 && cs['border' + k + 'Style'] !== 'none');
+      if (seen) out.push({ x: b.left - r.left, y: b.top - r.top, w: b.width, h: b.height, weight: 1 });
+    }
+    return out;
   }
   const spotAt = (o) => ({ x: o.at.x, y: o.at.y, p: o.at.place || (o.at.flipped ? 'ceiling' : 'floor'), q: 'at' });
   // The hole's centre in page px (where the trail starts).
@@ -349,7 +383,7 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
   // fade behind it. Drawn on one fixed canvas in whole art pixels, snapped to the page so it never shimmers.
   const tcv = document.createElement('canvas'); tcv.className = 'nobody-trail'; tcv.setAttribute('aria-hidden', 'true');
   const tctx = tcv.getContext('2d');
-  const T = { pos: null, alpha: 0, want: 0, since: 0, crumbs: [], raf: 0, move: null, drops: [], splats: [], last: 0 };
+  const T = { pos: null, alpha: 0, want: 0, since: 0, crumbs: [], raf: 0, move: null, drops: [], splats: [], last: 0, bonked: false, bumped: false };
   const RING = ['..#####..', '.#######.', '#########', '#########', '#########', '#########', '#########', '.#######.', '..#####..'];
   const CORE = ['..###..', '.#####.', '#######', '#######', '#######', '.#####.', '..###..'];
   const CRUMB = ['##', '##'];
@@ -466,6 +500,7 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
     try { range.surroundContents(span); } catch (e) { return; }
     const undo = () => { if (!span.parentNode) return; const parent = span.parentNode; span.replaceWith(...span.childNodes); parent.normalize(); };
     span.addEventListener('animationend', undo, { once: true }); setTimeout(undo, 600);
+    if (!T.bumped) { T.bumped = true; T.bonked = Math.random() < C.bonkChance; }   // the trip's first bump: 30% he comes up dizzy
   }
   function crumb() {
     const l = T.crumbs[T.crumbs.length - 1], s = scale();
@@ -475,6 +510,7 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
   // He waits where he got to, and sets off again from there.
   function travel(el, o = {}) {
     const spot = o.at ? spotAt(o) : placeIn(el);
+    if (!spot) { if (status === 'away') awaySince = now() - tunnelFor + 800; return; }   // nowhere clear: look again shortly
     if (!C.trail || still.matches || !T.pos) { showTrail(false); surface(el, o, spot); return; }
     status = 'tunnelling'; going = el;
     const s = scale(), m = 6 * s;
@@ -541,10 +577,13 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
     if (party && !darkCache.has(el)) el.classList.add(homeDark ? 'nobody-to-paper' : 'nobody-to-ink');   // a chat window swaps too
     theme = homeDark !== party ? DARK : 'paper';
     spot = spot || (o.at ? spotAt(o) : placeIn(el));
+    if (!spot) return;
     const q = spot.q;
     putHole(el, spot.x, spot.y, spot.p);
     box.hidden = false;
     mood = party ? 'party' : o.state || (C.react && atEnd() && !endSeen ? (endSeen = true, 'sparkle') : pick(mood));   // the party follows him
+    if (T.bonked && !party && !o.state) mood = 'rocking';   // a word he ran into: X eyes, dizzy
+    T.bonked = T.bumped = false;
     nextFlip = now() + rand(...C.flipEveryMs);
     // Back in a section you've already read (not the one he just left): a hop hello, once a section.
     const hello = !o.at && read.has(el) && el !== lastHome && !greeted.has(el) && !IN_HOLE.has(mood);
