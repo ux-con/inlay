@@ -648,14 +648,25 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
     theme = homeDark ? DARK : 'paper';
     if (!quiet) say();
   }
+  // A triple-click is random, but a look stays away for the next REMEMBER triple-clicks once shown, the party too
+  // (Connor, 2026-12-09: never "the same one or a recent one within 3-4 different triple clicks").
+  const REMEMBER = 4, recent = [];
+  const shown = (k) => { recent.push(k); if (recent.length > REMEMBER) recent.shift(); };
+  function pickFresh() {
+    const keys = Object.keys(POOL).filter((k) => k !== cur && k !== mood && !recent.includes(k) && states[k]);
+    if (!keys.length) return pick(cur);
+    let n = Math.random() * keys.reduce((s, k) => s + POOL[k], 0);
+    for (const k of keys) { n -= POOL[k]; if (n <= 0) return k; }
+    return keys[keys.length - 1];
+  }
   let taps = [], triples = 0;
   function triple() {
     if (status !== 'out') return;
     triples += 1;
     if (C.meet && triples >= 3) { leave(() => { location.href = C.meet; }); return; }
-    if (!party && Math.random() < C.partyChance) { startParty(); return; }
+    if (!party && !recent.includes('party') && Math.random() < C.partyChance) { shown('party'); startParty(); return; }
     if (party) endParty();
-    mood = pick(cur); become(mood); say();
+    mood = pickFresh(); shown(mood); become(mood); say();
   }
   hit.addEventListener('click', () => {
     const t = now(); taps = taps.filter((x) => t - x < 650).concat(t);
