@@ -261,9 +261,7 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
     flipEveryMs: [22000, 45000],
     partyChance: 1 / 6,             // of a triple-click
     partyMs: 60000,                 // the swap holds a minute (Connor), or until you triple-click him again
-    wallChance: 0.35,               // of a quarter's spot being on its side wall (Connor: "the sideways versions as well")
     spill: true,                    // coffee on the ceiling or a wall spills, and the drops fall down the page
-    edgePull: 4,                    // how strongly he keeps to the section's outer edges (0: anywhere in the quarter)
     sleepAfterMs: 18000,            // nothing moving on the page this long: he falls asleep…
     goneAfterMs: 30000,             // …and this long: he dives and stays gone until you move (Connor)
     lingerMs: 300,                  // the empty hole stays open this long after he dives…
@@ -385,7 +383,6 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
   // MARK: where he is
   let status = 'away', home = null, lastHome = null, homeDark = false, place = 'floor', mood = 'idle', endSeen = false;
   let awaySince = -1e9, tunnelFor = C.tunnelMs, nextFlip = 0, held = false, party = false, partyT = 0, going = null, resting = false, diving = false;
-  const lastQuad = new WeakMap();
   const read = new WeakSet(), greeted = new WeakSet();   // this page view only; nothing is stored
 
   function isDark(el) {
@@ -407,56 +404,129 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
     hold(el); el.appendChild(box); setPlace(p);
     Object.assign(box.style, { width: S * s + 'px', height: S * s + 'px', left: Math.round(hx - GEO[p].hx * s) + 'px', top: Math.round(hy - GEO[p].hy * s) + 'px' });
   }
-  // A random quarter of the part of `sec` on screen (not the one he used last time there), and the spot
-  // in it that covers the least text and isn't under anything that floats over the page: the hole's
-  // centre in sec's own px, where he is (the floor below, the ceiling above, or now and then the quarter's
-  // side wall), and the quarter.
-  function placeIn(sec) {
-    const s = scale(), size = 36 * s, r = sec.getBoundingClientRect();   // the drawing's room; the stage's margin is clear
-    const top = Math.max(0, -r.top), bot = Math.min(r.height, innerHeight - r.top), midX = r.width / 2, midY = (top + bot) / 2;
-    // A random quarter first, the others after it, in case something floating covers the first one.
-    const choices = ['tl', 'tr', 'bl', 'br'].filter((k) => k !== lastQuad.get(sec)).sort(() => Math.random() - 0.5);
-    const pad = Math.max(8, 2 * s);
-    const span = (a, b) => (b - size - pad >= a + pad ? rand(a + pad, b - size - pad) : (a + b - size) / 2);
-    const rel = (e, weight) => { const b = e.getBoundingClientRect(); return { x: b.left - r.left, y: b.top - r.top, w: b.width, h: b.height, weight }; };
-    // Fixed and sticky things (a header, a cookie bar, a chat window) would hide him: they count ten times over.
-    const floaters = [...document.body.children, ...document.querySelectorAll('[data-nobody-avoid]')].filter((e) => {
+  // Where he comes up in `sec`: never at random any more (Connor, 2026-12-10: "predefined locations … the most
+  // aesthetic spot … I just don't like when he is too close to things when there is room for him elsewhere"). Each
+  // section has its spots, worked out from its own layout and kept until the layout changes: the middle of its
+  // biggest clear space (from every word, picture, field and box, and the section's own top and bottom), inside the
+  // page's margin lines, drawn toward the nearer one. A section with no clear space (MIN_ROOM) has no spot. A second spot (and, in a
+  // tall section, more) counts only when it's far from the first and nearly as roomy, so a section has one or two
+  // good places, sometimes more when it's tall. He comes up at one that's wholly on screen, taking turns when two
+  // are; when none is (a tall section with you between its spots), the best spot in the part you can see.
+  // The page can name its own (NOBODY_SPOTS, below): which corners, and whether he skips a section.
+  const THINGS = 'img,svg,figure,video,canvas,iframe,picture,button,input,textarea,select,pre,table,.mark,.sq,.nobody-avoid,[data-nobody-avoid]';
+  const ROOM = 18;                       // art px of room round him that counts fully; more counts for less and less
+  const MIN_ROOM = 6;                    // art px: a roomy spot; a section that has one uses only those
+  const TIGHT_ROOM = 4;                  // art px: the least he'll take on a phone's narrow column (there's no room elsewhere); less, no spot
+  const spotCache = new WeakMap(), spotTurn = new WeakMap();
+  function layoutKey(sec, r) { return [Math.round(r.width), Math.round(r.height), scale(), innerWidth].join(' '); }
+  // The site's own choices, by host and path, then section (its id, else its number on the page, from 1):
+  // 'tr', 'bl tr' (corners he may use, in order), or 'none'. Everything else is worked out.
+  const NAMED = Object.assign({}, window.NOBODY_SPOTS || {}, C.spots || {});
+  function named(sec) {
+    const page = NAMED[(C.site || location.hostname) + location.pathname.replace(/index\.html$/, '')] || NAMED[location.pathname.replace(/index\.html$/, '')];
+    if (!page) return null;
+    const n = secs.indexOf(sec) + 1;
+    return page[sec.id] || page[n] || null;
+  }
+  function obstacles(sec, r) {
+    const rel = (e) => { const b = e.getBoundingClientRect(); return { x: b.left - r.left, y: b.top - r.top, w: b.width, h: b.height }; };
+    // Words are measured line by line (texts), so a short line leaves its row free; block boxes (a paragraph, a
+    // heading) would claim the whole width. Things that aren't words count whole.
+    // Something that covers most of the section (a backdrop canvas) is the ground he's on, as in painted().
+    return [...sec.querySelectorAll(THINGS)].filter((e) => !box.contains(e) && !e.closest('.nobody-quads')).map(rel)
+      .filter((a) => a.w * a.h <= r.width * r.height * 0.6)
+      .concat(texts(sec, r), painted(sec, r)).filter((a) => a.w > 0 && a.h > 0);
+  }
+  // Fixed and sticky things over the page (a header, a cookie bar, a chat window), in viewport px.
+  function floaters() {
+    return [...document.body.children, ...document.querySelectorAll('[data-nobody-avoid]')].filter((e) => {
       if (e === box || e.contains(box) || /(^|\s)nobody-/.test(e.className)) return false;   // his own layers (the trail canvas)
       const fb = e.getBoundingClientRect(); if (fb.width * fb.height > innerWidth * innerHeight * 0.5) return false;   // a see-through overlay
       const cs = getComputedStyle(e); return (cs.position === 'fixed' || cs.position === 'sticky') && cs.display !== 'none' && cs.visibility !== 'hidden';
-    });
-    const avoid = [...sec.querySelectorAll(AVOID)].filter((e) => !box.contains(e) && !e.closest('.nobody-quads')).map((e) => rel(e, 1))
-      .concat(texts(sec, r), painted(sec, r), floaters.map((e) => rel(e, 10)));
-    // Out toward the section's edges (Connor: "less central … closer to the outer edges"): every px between
-    // him and his quarter's outer side, and its outer top or bottom, counts against a spot, so he settles in
-    // toward the corner unless that would cover text. (This replaced a pull toward the text you're reading.)
-    const edge = (art, q, top, bot) => {
-      const ex = q[1] === 'l' ? art.x : r.width - art.x - art.w, ey = q[0] === 't' ? art.y - top : bot - art.y - art.h;
-      return (Math.max(0, ex) + Math.max(0, ey)) * C.edgePull * s;
-    };
-    // He never comes up over text or anything else on the page (Connor, 2026-12-09: "avoid it completely"): only
-    // a spot that touches nothing counts, the nearest the edges of those wins. None on screen in this section: null,
-    // and he stays down until there is one.
-    let best = null;
-    const last = lastQuad.get(sec); if (last) choices.push(last);
-    for (const q of choices) {
-      const pl = Math.random() < C.wallChance ? (q[1] === 'l' ? 'left' : 'right') : q[0] === 't' ? 'ceiling' : 'floor';
-      const [a0, b0, a1, b1] = GEO[pl].art;
-      const [x0, x1] = q[1] === 'l' ? [0, midX] : [midX, r.width], [y0, y1] = q[0] === 't' ? [top, midY] : [midY, bot];
-      for (let i = 0; i < 48; i++) {
-        const x = span(x0, x1) - M * s, y = span(y0, y1) - M * s;   // the stage's corner, its margin round the drawing
-        const art = { x: x + a0 * s, y: y + b0 * s, w: (a1 - a0) * s, h: (b1 - b0) * s };   // where he and the hole are drawn
-        const m = 2 * s;                          // a little air between him and the nearest word
-        if (art.y < top || art.y + art.h > bot || avoid.some((a) => art.x - m < a.x + a.w && a.x < art.x + art.w + m && art.y - m < a.y + a.h && a.y < art.y + art.h + m)) continue;
-        const score = edge(art, q, top, bot);
-        if (!best || score < best.score) best = { x, y, q, pl, score };
+    }).map((e) => e.getBoundingClientRect());
+  }
+  // Every spot in `sec` (sec's own px) between rows y0 and y1, scored; the best first, then the others that are
+  // far enough from the ones taken and nearly as good.
+  function scoreSpots(sec, r, y0, y1, corners) {
+    const s = scale(), avoid = obstacles(sec, r), step = 2 * s, cap = ROOM * s, least = (s <= 2 ? TIGHT_ROOM : MIN_ROOM) * s;   // tight only on a phone
+    const W = r.width, H = r.height, cs = getComputedStyle(sec), out = [];
+    // The page's margin lines: the section's padding, or where its content starts and ends; he keeps inside them.
+    const padL = parseFloat(cs.paddingLeft) || 0, padR = parseFloat(cs.paddingRight) || 0, edgeM = Math.max(16, 4 * s);
+    const cL = avoid.length ? Math.min(...avoid.map((a) => a.x)) : edgeM, cR = avoid.length ? Math.max(...avoid.map((a) => a.x + a.w)) : W - edgeM;
+    const L = Math.max(edgeM, padL > 4 ? padL : cL), R = Math.min(W - edgeM, padR > 4 ? W - padR : cR);
+    // The section's top and bottom count as neighbours only where you can see them: a section next to another of
+    // the same colour (Principles over The mark, both ink) runs on into it, so its padding there is open space.
+    const bg = (e) => e && getComputedStyle(e).backgroundColor, mine = bg(sec);
+    const seamless = (e) => !!e && secs.includes(e) && bg(e) === mine;
+    const openTop = seamless(sec.previousElementSibling), openBot = seamless(sec.nextElementSibling);
+    const gap = (a, x0, ya, x1, yb) => { const dx = Math.max(0, a.x - x1, x0 - (a.x + a.w)), dy = Math.max(0, a.y - yb, ya - (a.y + a.h)); return Math.hypot(dx, dy); };
+    for (let hy = 0; hy <= H; hy += step) {
+      for (let hx = L; hx <= R; hx += step) {
+        const qx = hx < W / 2 ? 'l' : 'r', qy = hy < H / 2 ? 't' : 'b', q = qy + qx;
+        if (corners && !corners.includes(q)) continue;
+        // On the ceiling in the top half, the floor in the bottom; out of a side wall when he's right by it.
+        const pls = [qy === 't' ? 'ceiling' : 'floor'];
+        if (hx < L + (R - L) * 0.12) pls.push('left'); else if (hx > R - (R - L) * 0.12) pls.push('right');
+        for (const pl of pls) {
+          const g = GEO[pl], x0 = hx + (g.art[0] - g.hx) * s, x1 = hx + (g.art[2] - g.hx) * s, ya = hy + (g.art[1] - g.hy) * s, yb = hy + (g.art[3] - g.hy) * s;
+          if (x0 < L || x1 > R || ya < Math.max(0, y0) || yb > Math.min(H, y1)) continue;   // inside the margins (and the band)
+          // Room: to the nearest word, picture or box, and to the section's top and bottom (never in its padding band).
+          let room = Math.min(openTop ? Infinity : ya, openBot ? Infinity : H - yb) + 2 * s;   // its own edge: a softer neighbour than a word
+          for (const a of avoid) { const d = gap(a, x0, ya, x1, yb); if (d < room) room = d; if (room < least) break; }
+          if (room < least) continue;                      // too close to something: not a spot
+          // More room is better, less so the more there is; then the nearer margin line (he sits on it, not adrift).
+          const side = Math.min(x0 - L, R - x1);
+          const score = cap * 10 * (1 - Math.exp(-room / cap)) - side * 0.35 + (pl === 'left' || pl === 'right' ? -s * 4 : 0);
+          out.push({ x: hx, y: hy, p: pl, q, room, score, box: [x0, ya, x1, yb] });
+        }
       }
-      if (best) break;                            // this quarter has a clear spot
     }
-    if (!best) return null;
-    lastQuad.set(sec, best.q);
-    if (C.debug) quads(sec, top, bot, best.q);
-    return { x: best.x + GEO[best.pl].hx * s, y: best.y + GEO[best.pl].hy * s, p: best.pl, q: best.q };
+    // Roomy spots if the section has any; only when it has none, the tighter ones (a phone's narrow column).
+    const roomy = out.filter((c) => c.room >= MIN_ROOM * s), pool = roomy.length ? roomy : out;
+    pool.sort((a, b) => b.score - a.score);
+    const keep = [];
+    for (const c of pool) {
+      if (!keep.length) { keep.push(c); continue; }
+      // A second spot: far from the first and nearly as good (Connor: "if a section has 2 places where that work,
+      // fine"). More only in a section taller than the window, a window's height from every other, so wherever you
+      // stop in it there's one on screen.
+      const best = keep[0], gapTo = (k) => Math.hypot(k.x - c.x, k.y - c.y);
+      const good = c.score >= best.score * 0.85 && c.room >= Math.min(best.room, cap) * 0.8;
+      if (keep.length < 2 && good && keep.every((k) => gapTo(k) > Math.max(0.45 * Math.min(Math.hypot(W, H), innerHeight * 1.2), 24 * s))) keep.push(c);
+      else if (H > innerHeight * 1.3 && c.room >= MIN_ROOM * s && keep.every((k) => Math.abs(k.y - c.y) > innerHeight * 0.75)) keep.push(c);
+      if (keep.length >= 2 + Math.floor(H / innerHeight)) break;
+    }
+    return keep;
+  }
+  function spotsOf(sec) {
+    const r = sec.getBoundingClientRect(), key = layoutKey(sec, r), had = spotCache.get(sec);
+    if (had && had.key === key) return had.spots;
+    const n = named(sec), corners = n && n !== 'none' ? n.split(/\s+/) : null;
+    const spots = n === 'none' ? [] : scoreSpots(sec, r, 0, r.height, corners);
+    spotCache.set(sec, { key, spots });
+    return spots;
+  }
+  function placeIn(sec) {
+    if (named(sec) === 'none') return null;
+    const s = scale(), r = sec.getBoundingClientRect(), fl = floaters(), vh = innerHeight, vw = document.documentElement.clientWidth;
+    const shows = (c) => {
+      const [x0, ya, x1, yb] = c.box, L = r.left + x0, T = r.top + ya, R = r.left + x1, B = r.top + yb;
+      return T >= 0 && B <= vh && L >= 0 && R <= vw && !fl.some((f) => f.left < R && f.right > L && f.top < B && f.bottom > T);
+    };
+    const all = spotsOf(sec), seen = all.filter(shows);
+    let spot;
+    if (seen.length) {
+      const k = (spotTurn.get(sec) || 0) % seen.length;          // two on screen: they take turns
+      spotTurn.set(sec, k + 1); spot = seen[k];
+    } else {
+      // None of its spots is on screen: the best in the part you can see (worked out now; the same every time).
+      const top = Math.max(0, -r.top), bot = Math.min(r.height, vh - r.top), n = named(sec);
+      if (bot - top < 24 * s) return null;
+      spot = scoreSpots(sec, r, top, bot, n && n !== 'none' ? n.split(/\s+/) : null).find(shows);
+      if (!spot) return null;                                    // nowhere clear: he stays down
+    }
+    if (C.debug) showSpots(sec, all, spot);
+    return { x: spot.x - sec.clientLeft, y: spot.y - sec.clientTop, p: spot.p, q: spot.q };
   }
   // Every line of text in `sec`, as boxes in sec's own px (text sitting loose in a div counts too, not only p, li …).
   function texts(sec, r) {
@@ -929,13 +999,13 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
     if (says) says.look(status === 'away' || status === 'tunnelling' || (status === 'leaving' && diving) ? 'away'
       : party || cur === 'party' ? 'party' : mood);
     report({ status, mood: cur === 'party' ? 'party' : mood, place, flipped: place === 'ceiling', quad: q, home, party, to: going, resting }); }
-  function quads(sec, top, bot, q) {
+  function showSpots(sec, all, at) {
     let o = sec.querySelector(':scope > .nobody-quads');
     if (!o) { o = document.createElement('div'); o.className = 'nobody-quads'; sec.appendChild(o); }
-    const w = sec.getBoundingClientRect().width, h = bot - top;
-    Object.assign(o.style, { left: 0, top: top + 'px', width: w + 'px', height: h + 'px' });
-    o.innerHTML = ['tl', 'tr', 'bl', 'br'].map((k) => `<i style="left:${k[1] === 'l' ? 0 : 50}%;top:${k[0] === 't' ? 0 : 50}%;width:50%;height:50%;${k === q ? 'background:rgba(122,31,209,.07)' : ''}"></i>`).join('');
+    Object.assign(o.style, { left: 0, top: 0, width: '100%', height: '100%' });
+    o.innerHTML = all.map((c) => `<i style="left:${c.box[0]}px;top:${c.box[1]}px;width:${c.box[2] - c.box[0]}px;height:${c.box[3] - c.box[1]}px;${c === at ? 'background:rgba(122,31,209,.10)' : ''}"></i>`).join('');
   }
+
   window.Nobody = {
     // Summon him to any element: { at: {x, y, place} in its own px (else a random quarter), state, stay }.
     goTo(el, o = {}) {
@@ -969,6 +1039,8 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
     },
     party() { if (status === 'out' && !party) startParty(); },
     onChange(fn) { report = fn; say(); },
+    // A section's spots, for the lab and checks: the hole's centre and his drawn box (section px), place, room (art px).
+    spots(el) { const s = scale(); return spotsOf(el).map((c) => ({ x: c.x, y: c.y, place: c.p, corner: c.q, room: Math.round(c.room / s), box: c.box })); },
     get state() { return { status, mood, place, flipped: place === 'ceiling', party, home, to: going, theme, trail: T.pos && { ...T.pos } }; },
   };
 
