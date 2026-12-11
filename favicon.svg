@@ -1,8 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- The family mark, the hollow square ("Empty with possibility."), in Inlay's clover. Clover is
-       faint on a light tab, so there it is a clover band inside an ink outline (the site's rule for
-       clover on paper); in a dark tab it is clover alone. -->
-  <style>.edge{stroke:#161614}@media (prefers-color-scheme:dark){.edge{stroke:none}}</style>
-  <rect class="edge" x="9" y="9" width="46" height="46" fill="none" stroke-width="12"/>
-  <rect x="9" y="9" width="46" height="46" fill="none" stroke="#8bf25a" stroke-width="8"/>
+  <!-- The family mark, the hollow square ("Empty with possibility."), in Inlay's icon colour (2026-12-11):
+       #3d7a1f in a light tab, the icon's dark-appearance #7fcf55 in a dark one. -->
+  <style>rect{stroke:#3d7a1f}@media (prefers-color-scheme:dark){rect{stroke:#7fcf55}}</style>
+  <rect x="9" y="9" width="46" height="46" fill="none" stroke-width="12"/>
 </svg>
