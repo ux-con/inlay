@@ -12,7 +12,7 @@
   const buttons = [...document.querySelectorAll("[data-layout]")];
 
   const COLS = 6, ROWS = 4, MAX = 10, GAP = 6;
-  const PAPER = "245,243,235", CLOVER = "#8bf25a", VIOLET = "#9b46f0";
+  const PAPER = "245,243,235", CLOVER = "#7fcf55", VIOLET = "#9b46f0";
   const NAMES = ["Editor", "Browser", "Mail", "Music", "Notes", "Terminal", "Calendar", "Chat", "Photos", "Maps"];
   // Layouts in cells of a 6 × 4 grid: [x, y, w, h].
   const LAYOUTS = {
