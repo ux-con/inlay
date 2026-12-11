@@ -3,13 +3,14 @@
    change of section. Archivo Black for large statements, Archivo for everything else. Left-aligned
    on one common margin; one dominant element per section; the headline carries the joke, while
    navigation and functional copy stay plain.
-   Inlay's own accent is its clover. It is 12.9:1 on ink and only 1.3:1 on paper, so on paper it
-   only ever fills a shape that ink already outlines, and never carries meaning on its own. */
+   Inlay's own accent is its icon's green (2026-12-11; was a lighter clover): #3d7a1f on paper (4.7:1)
+   and the icon's dark-appearance #7fcf55 on ink (9.5:1), `--clover`. Neither carries meaning on its own. */
 :root {
   color-scheme: light;
   --paper: #f5f3eb;
   --ink: #161614;
-  --clover: #8bf25a;
+  --accent: #3d7a1f;
+  --clover: #7fcf55;
   --margin: clamp(1.25rem, 5vw, 6rem);
   --display: "Archivo Black", "Arial Black", Arial, sans-serif;
   --body: "Archivo", Arial, sans-serif;
@@ -88,11 +89,12 @@ li::marker { font-weight: 800; }
 .go:hover { border-bottom-width: 4px; }
 .ink .go { border-bottom-color: var(--clover); }
 
-/* Status: the mark again, small. Filled when working, open when not; on paper the fill is clover
-   inside an ink outline, so the outline carries it. */
+/* Status: the mark again, small. Filled when working, open when not; the fill is the green (on ink,
+   the lighter green) inside an outline, so the outline carries it. */
 .status { font-size: .9rem; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
 .status::before { content: ""; display: inline-block; width: .7em; height: .7em; border: 2px solid currentColor; margin-right: .5em; vertical-align: -.05em; }
-.status.on::before { background: var(--clover); }
+.status.on::before { background: var(--accent); }
+.ink .status.on::before { background: var(--clover); }
 
 /* A ledger of rows: where to get Inlay. */
 .ledger { margin: 0; border-top: 1px solid; }
