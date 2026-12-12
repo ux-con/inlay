@@ -27,9 +27,9 @@
 </header>
 <main id="content" class="page">
 <h1>Privacy Policy</h1>
-<p class="note">Effective <span class="nobr">8 December 2026</span></p>
+<p class="note">Effective <span class="nobr">11 December 2026</span></p>
 
-<p><strong>The short version: Inlay collects nothing about you.</strong> It has no accounts, no analytics, no advertising and no tracking. Nothing Inlay sees on your Mac is sent to us or to anyone else. The only requests it makes are the two described under <a href="#online">What Inlay does online</a>: the update check, in the version you buy from us, and Letters, only if you turn them on.</p>
+<p><strong>The short version: Inlay collects nothing about you.</strong> It has no accounts, no analytics, no advertising and no tracking. Nothing Inlay sees on your Mac is sent to us or to anyone else. Inlay goes online only to check for updates and to redeem a free code if you use one, in the version you buy from us; for the 1-Hour Trial and Unlock purchases and to confirm your purchase with Apple, in the App Store version; and to look for letters, if you turn them on. Each is described under <a href="#online">What Inlay does online</a>.</p>
 
 <h2 class="section-title">The permissions Inlay asks for</h2>
 <ul>
@@ -50,9 +50,10 @@
 <p>All of this is used as it happens and stays on your Mac.</p>
 
 <h2 class="section-title">What stays on your Mac</h2>
-<p>Inlay keeps these in its own folder on your Mac (<span class="path">~/Library/Application Support/Inlay 2</span>, or inside the app's own container for the Mac App Store edition):</p>
+<p>Everything Inlay remembers is kept on your Mac, in its own preferences, its own folder (<span class="path">~/Library/Application Support/Inlay 2</span>, or inside the app's own container for the Mac App Store edition) and its Keychain items, and nowhere else:</p>
 <ul>
   <li>Your settings</li>
+  <li>Your license, and how much of the demo's or trial's hour you have used, in Inlay's Keychain items</li>
   <li>The layouts it remembers: for each display and the apps on it, how the panes were shaped. Apps are named by their identifier (for example com.apple.Safari). No window titles or content are saved.</li>
   <li>Which windows are on the shelf, floating or stacked, by window number. Those numbers mean nothing once your Mac restarts.</li>
   <li>The smallest and largest sizes apps have shown they accept</li>
@@ -64,16 +65,18 @@
 <h2 class="section-title" id="online">What Inlay does online</h2>
 <p><strong>Update checks.</strong> The version you buy from us checks for updates about once a day at downloads.meaningless.software. We count those checks, and downloads, to know how many copies are in use: which app and version, the country the request came from, and the hour. If you turn on "Include Mac info with update checks" in the app's settings, each check also says your macOS version (just the number, like 15), the kind of chip (Apple silicon or Intel) and your language, and nothing else. It's off unless you turn it on. We never keep your IP address or anything that identifies you or your Mac. The App Store version doesn't check with us; Apple updates it.</p>
 <p><strong>Letters.</strong> If you turn on "Letters from Meaningless Industries", the app looks at a public list of letters at downloads.meaningless.software about once a day. That request carries nothing about you, and we don't count or keep it. It's off unless you turn it on.</p>
+<p><strong>Free codes.</strong> In the version you buy from us, redeeming a free code you enter sends the code and your email to our license server (license.meaningless.software). License keys themselves are checked on your Mac.</p>
+<p><strong>App Store purchases.</strong> The App Store version goes online to make or confirm an App Store purchase with Apple (the 1-Hour Trial and Unlock Inlay), through macOS, and for nothing else of ours.</p>
+<p><strong>Send Feedback</strong> opens a draft in your own mail app, with Inlay's version and edition, your macOS version and your Mac's chip at the bottom; nothing goes until you send it.</p>
 
-<h2 class="section-title">Differences between editions</h2>
-<table>
-  <thead><tr><th scope="col">Edition</th><th scope="col">What is different</th></tr></thead>
-  <tbody>
-  <tr><th scope="row">Mac App Store</th><td>Bought through Apple. We do not receive your name, Apple Account or payment details. Apple's handling of them is covered by Apple's privacy policy. Inlay's files live inside its sandbox container.</td></tr>
-  <tr><th scope="row"><a href="https://burrow.meaningless.software/">Burrow</a>, and direct from Meaningless Software</th><td>When Burrow is running, Inlay and Burrow exchange short messages on your Mac only, such as whether the menu bar icon shows or which permissions are granted. If you ask Burrow for logs, Inlay copies its own log lines from the last day into a file on your Mac (~/Library/Logs/Burrow/Apps) for you to look at or send. Nothing is sent anywhere unless you send it. Purchasing and licensing for these editions are not yet available. This policy will say what they involve before they are.</td></tr>
-  <tr><th scope="row">Setapp</th><td>Setapp's own framework is included and reports to Setapp that the app is used, as Setapp's membership requires. That is covered by Setapp's privacy policy. Inlay itself sends nothing about you.</td></tr>
-  </tbody>
-</table>
+<h2 class="section-title">Editions and purchases</h2>
+<ul>
+  <li><strong>Mac App Store.</strong> Inlay is a free download with a free 1-Hour Trial; after the hour, Unlock Inlay keeps it running. Purchases and the trial are handled by Apple. The trial's hour is counted on your Mac only, in Inlay's Keychain items; nothing is sent. To confirm this copy came from the App Store, Inlay asks Apple, through macOS. We do not receive your name, your Apple Account or your payment details. Apple's handling of that information is covered by Apple's own privacy policy.</li>
+  <li><strong>Nowhere and direct download.</strong> These copies are unlocked with a license. License keys are checked on your Mac. Redeeming a free code sends the code and your email to our license server (license.meaningless.software), which keeps them with the key it issues. Copies from our website and Nowhere run for an hour as a demo before they need a license. The demo's hour is counted on your Mac only, in Inlay's Keychain items; nothing is sent.</li>
+  <li><strong>Buying directly.</strong> Purchases from us, of Inlay or of Nowhere, are sold by Paddle.com, our reseller and the merchant of record. Paddle collects your payment and billing details, works out sales tax and sends your receipt; we never see your card. For each order, Paddle tells our license server (license.meaningless.software) your email and what you bought, and the server keeps them with the key it issues so the key can be sent to you again. Paddle's handling of your information is covered by <a href="https://www.paddle.com/legal/privacy">Paddle's privacy policy</a>.</li>
+  <li><strong>With <a href="https://nowhere.meaningless.software/">Nowhere</a>.</strong> When Nowhere is running, Inlay and Nowhere exchange short messages on your Mac only, such as whether the menu bar icon shows or which permissions are granted. If you ask Nowhere for logs, Inlay copies its own log lines from the last day into a file on your Mac (<span class="path">~/Library/Logs/Burrow/Apps</span>) for you to look at or send. Nothing is sent anywhere unless you send it.</li>
+  <li><strong>Setapp.</strong> Setapp's own framework, built into that edition, reports to Setapp when Inlay starts, quits and is in use, and when you click its menu-bar icon. Setapp uses this for your subscription and for paying developers, and it is covered by Setapp's privacy policy. Inlay itself sends nothing else. There's no demo: your Setapp membership opens it.</li>
+</ul>
 <p class="note">These editions are on their way. Each one is described here as it will work, and this page will be updated if that changes.</p>
 
 <h2 class="section-title">What we do not do</h2>
