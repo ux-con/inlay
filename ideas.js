@@ -1,4 +1,4 @@
-// Ideas, on every Meaningless site (Connor, 2026-12-09). Built by scripts/build-ideas.py into each site's ideas.js:
+// Ideas, on every Meaningless site (2026-12-09). Built by scripts/build-ideas.py into each site's ideas.js:
 // don't edit a built copy. The inbox is the Worker in ideas-inbox/ at /api/ideas on the page's own host.
 //
 //   <form class="ideas" data-ideas …>        meaningless.industries/ideas/: sent without leaving the page

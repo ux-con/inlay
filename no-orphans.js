@@ -1,4 +1,4 @@
-// No orphans (Connor, 2026-12-06): join the last two words of every text block with a
+// No orphans (2026-12-06): join the last two words of every text block with a
 // non-breaking space, so a wrap can never leave one word alone on the last line. Runs in every
 // browser: text-wrap: pretty (no-orphans.css) shapes the rag but still leaves orphans in Chrome.
 (() => {

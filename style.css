@@ -1,4 +1,4 @@
-/* inlay.meaningless.software: "Simply Bold", Meaningless Industries' shared style (Connor, 2026-12-06),
+/* inlay.meaningless.software: "Simply Bold", Meaningless Industries' shared style (2026-12-06),
    from meaningless.industries' style.css. Warm paper and near-black ink, reversed for a deliberate
    change of section. Archivo Black for large statements, Archivo for everything else. Left-aligned
    on one common margin; one dominant element per section; the headline carries the joke, while
@@ -28,7 +28,7 @@ a:hover { text-decoration-thickness: 2px; }
 img { max-width: 100%; height: auto; }
 
 /* Header: compact uppercase wordmark opposite plain navigation, one rule beneath. Sticky on every
-   page (Connor, 2026-12-06): it stays paper over ink bands, and its 1px rule sits on the margin. */
+   page (2026-12-06): it stays paper over ink bands, and its 1px rule sits on the margin. */
 header.site {
   display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between;
   position: sticky; top: 0; z-index: 20;
@@ -145,7 +145,7 @@ kbd { font: 600 .9em var(--mono); border: 1px solid; padding: 0 .3em; white-spac
 .notice { border: 3px solid; padding: 1.1rem 1.25rem; max-width: var(--measure); margin: 0 0 2rem; }
 .notice p:last-child { margin-bottom: 0; }
 
-/* Something only Connor can fill in yet: visible, never hidden. */
+/* Something only the owner can fill in yet: visible, never hidden. */
 .todo { border: 1px dashed; padding: 0 .35em; }
 
 footer.site { margin: 0 var(--margin); padding: 1.5rem 0 2.5rem; border-top: 1px solid; font-size: .95rem; }
@@ -153,7 +153,7 @@ footer.site p { margin: 0 0 .4rem; }
 footer.site .links a { margin-right: 1.25rem; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
 
-/* No orphans (Connor, 2026-12-06): a word never sits alone on the last line of a paragraph, list
+/* No orphans (2026-12-06): a word never sits alone on the last line of a paragraph, list
    item, caption, cell or heading. text-wrap: pretty for running text, balance for headings;
    no-orphans.js binds the last two words in every browser; pretty alone still leaves some. */
 p, li, dd, dt, figcaption, blockquote, td, th, label, .lede, .statement, .note, .tagline, .motto { text-wrap: pretty; }

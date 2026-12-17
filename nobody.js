@@ -124,7 +124,7 @@ window.NOBODY_CAPTIONS = {"looks":{"confused":["17"],"love":["09"],"sparkle":["1
   window.NOBODY_MODE = off ? 'none' : (quiet || still || !sections) ? 'footer' : 'tunnel';
   window.NOBODY_CONFIG = Object.assign({ atlasBase: base, meet: here ? null : MEET }, window.NOBODY_CONFIG || {});
 })();
-// Nobody, Chief Nothing Officer (Connor, 2026-12-08). He lives at the bottom right of every
+// Nobody, Chief Nothing Officer (2026-12-08). He lives at the bottom right of every
 // Meaningless page, in the footer, so he never covers anything, and he does nothing for long
 // stretches. A triple-click sends him into Nowhere and back. The third time, he takes you with him:
 // to https://meaningless.industries/nobody/, which nothing links to.
@@ -250,20 +250,20 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
     atlasBase: 'atlas/',
     scale: 0,                       // CSS px per art pixel; 0 = 4 from 1024 px, 3 from 640, else 2
     dwellMs: 600,                   // a section must hold your attention this long…
-    quietMs: 260,                   // …with no scrolling for this long (Connor: out again in 1–2 s)
+    quietMs: 260,                   // …with no scrolling for this long (out again in 1–2 s)
     tunnelMs: 200,                  // the least time underground before he sets off (after the dwell above)
     tunnelJitterMs: 150,
     trail: true,                    // his path underground: a faint circle from the old hole to the new one
     loopChance: 0.4,                // of a loop on the way
-    ping: true,                     // words his shadow runs into give a little hop (Connor)
-    bonkChance: 0.3,                // ...and the first bump of a trip leaves him dizzy 30% of the time: up next with his X eyes (Connor)
+    ping: true,                     // words his shadow runs into give a little hop
+    bonkChance: 0.3,                // ...and the first bump of a trip leaves him dizzy 30% of the time: up next with his X eyes
     flipPauseMs: 750,               // the empty hole, before he comes out the other side
     flipEveryMs: [22000, 45000],
     partyChance: 1 / 6,             // of a triple-click
-    partyMs: 60000,                 // the swap holds a minute (Connor), or until you triple-click him again
+    partyMs: 60000,                 // the swap holds a minute, or until you triple-click him again
     spill: true,                    // coffee on the ceiling or a wall spills, and the drops fall down the page
     sleepAfterMs: 18000,            // nothing moving on the page this long: he falls asleep…
-    goneAfterMs: 30000,             // …and this long: he dives and stays gone until you move (Connor)
+    goneAfterMs: 30000,             // …and this long: he dives and stays gone until you move
     lingerMs: 300,                  // the empty hole stays open this long after he dives…
     peekChance: 1 / 5,              // …and sometimes his eyes watch you from it first
     peekMs: 1100,
@@ -274,7 +274,7 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
   }, window.NOBODY_CONFIG || {});
 
   const DARK = A.themes.ink ? 'ink' : 'night';           // his drawing on a dark section: paper on ink
-  // The stage: 46 × 46 since 2026-12-10 (Connor: room on every side, so nothing is cut off), the 36 × 36 drawing in
+  // The stage: 46 × 46 since 2026-12-10 (room on every side, so nothing is cut off), the 36 × 36 drawing in
   // the middle with an even margin. GEO is in the drawing's coordinates; M moves it onto the stage.
   const S = (A.frameSize && A.frameSize.w) || 36, M = (S - 36) / 2;
   // Where he can be: standing on a floor, hanging from a ceiling, or out of a wall (sticking out to the right
@@ -404,7 +404,7 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
     hold(el); el.appendChild(box); setPlace(p);
     Object.assign(box.style, { width: S * s + 'px', height: S * s + 'px', left: Math.round(hx - GEO[p].hx * s) + 'px', top: Math.round(hy - GEO[p].hy * s) + 'px' });
   }
-  // Where he comes up in `sec`: never at random any more (Connor, 2026-12-10: "predefined locations … the most
+  // Where he comes up in `sec`: never at random any more (2026-12-10: "predefined locations … the most
   // aesthetic spot … I just don't like when he is too close to things when there is room for him elsewhere"). Each
   // section has its spots, worked out from its own layout and kept until the layout changes: the middle of its
   // biggest clear space (from every word, picture, field and box, and the section's own top and bottom), inside the
@@ -487,7 +487,7 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
     const keep = [];
     for (const c of pool) {
       if (!keep.length) { keep.push(c); continue; }
-      // A second spot: far from the first and nearly as good (Connor: "if a section has 2 places where that work,
+      // A second spot: far from the first and nearly as good ("if a section has 2 places where that work,
       // fine"). More only in a section taller than the window, a window's height from every other, so wherever you
       // stop in it there's one on screen.
       const best = keep[0], gapTo = (k) => Math.hypot(k.x - c.x, k.y - c.y);
@@ -539,7 +539,7 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
     }
     return out;
   }
-  // Everything else you can see in `sec` (Connor: "or other elements … he needs to find a blank area"): media and
+  // Everything else you can see in `sec` ("or other elements … he needs to find a blank area"): media and
   // fields, and any box with a fill, border or shadow (a card, a rule, a key). A wrapper that fills most of the
   // section is the ground he's on, not a thing on it.
   function painted(sec, r) {
@@ -623,7 +623,7 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
       for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
         if (rows[r][c] !== '#') continue;
         const x = ox + c * s, y = oy + r * s;
-        // On ink it's brighter than the shadow is dark: a faint glint reads fainter on black (Connor: whiter).
+        // On ink it's brighter than the shadow is dark: a faint glint reads fainter on black (whiter).
         tctx.fillStyle = darkAt(x + s / 2, y + s / 2) ? `rgba(255,255,255,${Math.min(1, a * 2.6)})` : `rgba(22,22,20,${a})`;
         tctx.fillRect(x, y, s, s);
       }
@@ -646,8 +646,8 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
     }
     if (T.move || T.alpha > 0.01 || T.want || T.crumbs.length || T.drops.length || T.splats.length) kick();
   }
-  // While he's underground the shadow stays with you (Connor: "follow the user … connected to the user's
-  // experience and gaze"). It keeps its place on the screen, in the middle band (Connor, 2026-12-10: "rush to keep
+  // While he's underground the shadow stays with you ("follow the user … connected to the user's
+  // experience and gaze"). It keeps its place on the screen, in the middle band (2026-12-10: "rush to keep
   // up with the screen instead of remaining static until he catches up"): scroll, and it sets off at once,
   // speeding up the further behind it is and the faster you scroll, and easing in as it arrives. Scroll faster than
   // it can go and it falls behind, off the edge, and catches up after.
@@ -667,7 +667,7 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
     T.followed = T.pos;
     crumb(); T.since = t; T.want = 1;
   }
-  // A word his shadow runs into gives a little hop (Connor: "a ping … if he accidentally runs into words").
+  // A word his shadow runs into gives a little hop ("a ping … if he accidentally runs into words").
   // The word is wrapped in a span for the hop and unwrapped after, text untouched; never in a form field or
   // a selection, never with Reduce Motion.
   const pinged = new Map();
@@ -715,19 +715,19 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
     // From where he is, or from just off the edge of the screen on his side of it.
     const A0 = { x: Math.min(Math.max(T.pos.x, scrollX - m), scrollX + innerWidth + m), y: Math.min(Math.max(T.pos.y, scrollY - m), scrollY + innerHeight + m) };
     const E0 = end(), D = Math.hypot(E0.x - A0.x, E0.y - A0.y);
-    // A steady, methodical trip (Connor: slower, "not so sporadic"); brisker if you were scrolling fast.
+    // A steady, methodical trip (slower, "not so sporadic"); brisker if you were scrolling fast.
     const brisk = 1 + Math.min(1.5, speed('recent', now()) * 1.2);
     const T1 = Math.min(1400, Math.max(700, 450 + D * 0.8)) / brisk;
     const bend = Math.min(D, 520), side = () => (Math.random() < 0.5 ? -1 : 1);
     const a1 = rand(0.3, 0.65) * bend * side(), a2 = rand(0.3, 0.65) * bend * (Math.random() < 0.6 ? -Math.sign(a1) : Math.sign(a1));
     const ease = (x) => 0.5 - 0.5 * Math.cos(Math.PI * x), dease = (x) => 0.5 * Math.PI * Math.sin(Math.PI * x);
     const looping = D > 16 * s && Math.random() < C.loopChance;
-    // The path keeps to the screen (Connor: it should rarely go off it): its bends are held inside the window, so
+    // The path keeps to the screen (it should rarely go off it): its bends are held inside the window, so
     // the whole curve is, and a loop always swings toward the middle.
     const cl = (x, y) => { const mm = 10 * s, vw = document.documentElement.clientWidth;
       return [Math.min(Math.max(x, scrollX + mm), scrollX + vw - mm), Math.min(Math.max(y, scrollY + mm), scrollY + innerHeight - mm)]; };
     const tL = T1 * rand(0.35, 0.6);
-    let r = rand(9, 13) * s, turn = side();                       // bigger loops (Connor)
+    let r = rand(9, 13) * s, turn = side();                       // bigger loops
     const bez = (b, E) => {
       const dx = E.x - A0.x, dy = E.y - A0.y, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, u = 1 - b;
       const [c1x, c1y] = cl(A0.x + dx * 0.3 + nx * a1, A0.y + dy * 0.3 + ny * a1), [c2x, c2y] = cl(A0.x + dx * 0.7 + nx * a2, A0.y + dy * 0.7 + ny * a2);
@@ -748,7 +748,7 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
     showTrail(true);
     T.move = (t) => {
       // You scroll on mid-trip: the trip's left behind and the shadow chases the screen instead (follow), so it never
-      // sits still on the page while you go (Connor, 2026-12-10). It sets off again once you settle.
+      // sits still on the page while you go (2026-12-10). It sets off again once you settle.
       if (!o.at && !held && t - lastScroll < 150 && t - t0 > 60) {   // a summons (goTo) still goes where it was sent
         T.move = null; T.pos = { ...T.pos }; status = 'away'; going = null; awaySince = t - tunnelFor; say(); return;
       }
@@ -822,7 +822,7 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
     if (IN_HOLE.has(cur) || cur === 'empty_portal') close(); else become('leave_floor', linger);
     say();
   }
-  // Scrolled off screen mid-dive or mid-way out (Connor): gone at once, no animation, so he and his shadow are
+  // Scrolled off screen mid-dive or mid-way out: gone at once, no animation, so he and his shadow are
   // never both in view. The shadow starts where his hole was and follows you in.
   let afterLeave = null, firstOut = true;
   function vanish() {
@@ -834,7 +834,7 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
   }
   // Would he fit if he came out the other side? Hanging he reaches 14 art pixels lower than standing (and
   // standing, 14 higher; on a wall, 14 further across), so a turn near the window's edge pushed his body off
-  // it: clipped (Connor saw it).
+  // it: clipped.
   function otherSideFits() {
     const s = scale(), r = box.getBoundingClientRect(), o = GEO[place].other, [dx, dy] = GEO[place].shift, [a0, b0, a1, b1] = GEO[o].art;
     const L = r.left + dx * s, Tp = r.top + dy * s;
@@ -871,7 +871,7 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
   const partyEls = () => [...new Set(secs.concat(document.body, home ? [home] : []))];
   const darkOf = (e) => (darkCache.has(e) ? darkCache.get(e) : e === home ? homeDark : isDark(e));
   function startParty() {
-    // Every section swaps (Connor): paper ones go ink, ink ones go paper, and so does his home if it isn't a
+    // Every section swaps: paper ones go ink, ink ones go paper, and so does his home if it isn't a
     // section (a chat window). He's drawn for his home's new colour.
     party = true; document.documentElement.classList.add('nobody-party');
     for (const e of partyEls()) e.classList.add(darkOf(e) ? 'nobody-to-paper' : 'nobody-to-ink');
@@ -890,7 +890,7 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
     if (!quiet) say();
   }
   // A triple-click is random, but a look stays away for the next REMEMBER triple-clicks once shown, the party too
-  // (Connor, 2026-12-09: never "the same one or a recent one within 3-4 different triple clicks").
+  // (2026-12-09: never "the same one or a recent one within 3-4 different triple clicks").
   const REMEMBER = 4, recent = [];
   const shown = (k) => { recent.push(k); if (recent.length > REMEMBER) recent.shift(); };
   function pickFresh() {
@@ -941,8 +941,8 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
       if (quiet && (f !== home || !onScreen())) { leave(); return; }
       if (party) return;
       // His mood, not the frame playing: the settle into sleep outlasts a tick, and checking `cur` restarted
-      // it every tick, so he flickered between the first settle frames forever (Connor saw it, 2026-12-08).
-      // Nothing moving on the page for 30 s (Connor): he dives and the hole closes. Asleep by then, he goes
+      // it every tick, so he flickered between the first settle frames forever (seen 2026-12-08).
+      // Nothing moving on the page for 30 s: he dives and the hole closes. Asleep by then, he goes
       // from sleep. He comes back the moment you move, scroll, tap or type.
       if (t - lastInput > C.goneAfterMs) { resting = true; leave(); return; }
       if (mood !== 'sleep' && t - lastInput > C.sleepAfterMs) { mood = 'sleep'; become('sleep'); say(); return; }
@@ -1056,7 +1056,7 @@ ${all}{transition:background-color .45s,color .45s}`;
     sizeTrail(); document.body.appendChild(tcv); addEventListener('resize', sizeTrail);
     awaySince = now() - C.tunnelMs + 300;        // the first hole opens soon after you settle
     setInterval(tick, 150);
-    // Coffee, held upside down or on its side: it spills, and the drops fall all the way down the page (Connor).
+    // Coffee, held upside down or on its side: it spills, and the drops fall all the way down the page.
     // Its own timer, so it spills wherever he is, a chat window included.
     setInterval(() => { if (C.spill && status === 'out' && cur === 'coffee' && place !== 'floor' && !still.matches && Math.random() < 0.55) spill(); }, 150);
   }
