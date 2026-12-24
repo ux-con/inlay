@@ -587,10 +587,18 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
     kick();
   }
   const darkCache = new Map();
+  // The canvas's own scale: the screen's, but never more than about 6 million device pixels. A whole retina
+  // window at full resolution (15 million in a wide Safari window) let Safari stop clearing it, so every frame
+  // of the circle stayed on screen as one frozen smear (the designer, 2026-12-22).
+  let TD = 1;
   function sizeTrail() {
-    const d = devicePixelRatio || 1, w = document.documentElement.clientWidth, h = document.documentElement.clientHeight;
-    tcv.width = Math.round(w * d); tcv.height = Math.round(h * d); tcv.style.width = w + 'px'; tcv.style.height = h + 'px';
+    const w = document.documentElement.clientWidth, h = document.documentElement.clientHeight;
+    TD = Math.max(1, Math.min(devicePixelRatio || 1, Math.sqrt(6e6 / Math.max(1, w * h))));
+    tcv.width = Math.round(w * TD); tcv.height = Math.round(h * TD); tcv.style.width = w + 'px'; tcv.style.height = h + 'px';
+    kick();
   }
+  tcv.addEventListener('contextlost', (e) => e.preventDefault());
+  tcv.addEventListener('contextrestored', () => sizeTrail());
   // How fast you're scrolling, in px per ms: `quick` fades in a fifth of a second (the shadow keeping up),
   // `recent` over about a second (how briskly the next trip goes).
   const V = { quick: 0, recent: 0, at: 0, y: 0 };
@@ -603,7 +611,15 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
   function kick() { if (!T.raf) T.raf = requestAnimationFrame(frame); }
   function frame() {
     T.raf = 0;
-    const t = now(), s = scale(), d = devicePixelRatio || 1;
+    try { drawTrail(); } catch (e) {
+      // A frame that fails must not freeze the trail where it is: wipe it and carry on.
+      tctx.setTransform(1, 0, 0, 1, 0, 0); tctx.clearRect(0, 0, tcv.width, tcv.height);
+      if (!frame.told) { frame.told = true; console.warn('Nobody: a trail frame failed', e); }
+      if (T.move || T.want) kick();
+    }
+  }
+  function drawTrail() {
+    const t = now(), s = scale(), d = TD;
     const dt0 = Math.min(50, t - (T.last || t));
     if (T.move) T.move(t);
     else if (T.pos && status === 'away' && !resting) follow(dt0, t);
@@ -611,7 +627,8 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
     if (C.ping && T.pos && T.alpha > 0.3 && (T.move || T.moving)) pingAt(t);
     T.alpha += (T.want - T.alpha) * 0.2;
     T.crumbs = T.crumbs.filter((c) => t - c.born < 650);
-    tctx.setTransform(d, 0, 0, d, 0, 0); tctx.clearRect(0, 0, tcv.width, tcv.height);
+    tctx.setTransform(1, 0, 0, 1, 0, 0); tctx.clearRect(0, 0, tcv.width, tcv.height);
+    tctx.setTransform(d, 0, 0, d, 0, 0);
     const inv = document.documentElement.classList.contains('nobody-party');     // the party swaps every section
     const rects = secs.map((e) => [e.getBoundingClientRect(), darkCache.get(e) !== inv]);
     const bodyDark = darkCache.get(document.body);
@@ -834,7 +851,7 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
   }
   // Would he fit if he came out the other side? Hanging he reaches 14 art pixels lower than standing (and
   // standing, 14 higher; on a wall, 14 further across), so a turn near the window's edge pushed his body off
-  // it: clipped.
+  // it: clipped (seen in testing).
   function otherSideFits() {
     const s = scale(), r = box.getBoundingClientRect(), o = GEO[place].other, [dx, dy] = GEO[place].shift, [a0, b0, a1, b1] = GEO[o].art;
     const L = r.left + dx * s, Tp = r.top + dy * s;
@@ -941,7 +958,7 @@ if (window.NOBODY_MODE === 'tunnel') (() => {
       if (quiet && (f !== home || !onScreen())) { leave(); return; }
       if (party) return;
       // His mood, not the frame playing: the settle into sleep outlasts a tick, and checking `cur` restarted
-      // it every tick, so he flickered between the first settle frames forever (seen 2026-12-08).
+      // it every tick, so he flickered between the first settle frames forever (the designer saw it, 2026-12-08).
       // Nothing moving on the page for 30 s: he dives and the hole closes. Asleep by then, he goes
       // from sleep. He comes back the moment you move, scroll, tap or type.
       if (t - lastInput > C.goneAfterMs) { resting = true; leave(); return; }
