@@ -162,3 +162,6 @@ h1, h2, h3, h4, .closing { text-wrap: balance; }
 .nobr { white-space: nowrap; }
 /* Two-word names in a ledger never break around a status on a phone: the status drops below. */
 @media (max-width: 40rem) { .ledger > div { grid-template-columns: 1fr; } }
+
+/* A lead paragraph and what follows it. */
+.split .lede + p { margin-top: 1rem; }

@@ -3,14 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inlay: Window Tiling for Mac</title>
-<meta name="description" content="Inlay keeps your Mac's windows in panes: one canvas per display, shaped by hand and remembered, plus a shelf for the windows you're not using.">
+<title>Inlay: Window Tiling for the Touchscreen Mac</title>
+<meta name="description" content="Window tiling for the touchscreen Mac. Resize panes, page through stacks and use the shelf with a finger, a trackpad or a mouse. One canvas per display.">
 <link rel="canonical" href="https://inlay.meaningless.software/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Meaningless Software">
+<meta property="og:title" content="Inlay: Window Tiling for the Touchscreen Mac">
+<meta property="og:description" content="Window tiling for the touchscreen Mac. Resize panes, page through stacks and use the shelf with a finger, a trackpad or a mouse. One canvas per display.">
+<meta property="og:url" content="https://inlay.meaningless.software/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Inlay", "description": "Window tiling for the touchscreen Mac. Resize panes, page through stacks and use the shelf with a finger, a trackpad or a mouse. One canvas per display.", "url": "https://inlay.meaningless.software/", "operatingSystem": "macOS", "applicationCategory": "UtilitiesApplication", "publisher": {"@type": "Organization", "name": "Meaningless Software", "url": "https://meaningless.software/", "parentOrganization": {"@type": "Organization", "name": "Meaningless Industries, LLC", "url": "https://meaningless.industries/"}}}</script>
 <meta name="theme-color" content="#f5f3eb">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Black&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="stacks.css">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png?v=2" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
@@ -30,7 +37,7 @@
 <section class="poster" aria-labelledby="name">
   <div class="mark" aria-hidden="true"><img src="img/icon-mark.svg" alt="" width="512" height="512"></div>
   <h1 class="name" id="name">Inlay</h1>
-  <p class="statement">Window tiling for Mac. One canvas per display, shaped by hand and remembered.</p>
+  <p class="statement">Window tiling for Mac. One canvas per display, shaped by hand and remembered.<br>Built for the touchscreen Mac.</p>
 </section>
 
 <section class="band ink" aria-labelledby="place">
@@ -50,6 +57,14 @@
   </div>
 </section>
 
+<section class="band split" aria-labelledby="fingers">
+  <h2 id="fingers">Tiling you can<br>put a finger on.</h2>
+  <div>
+    <p class="lede">Inlay was built for the touchscreen Mac. Drag the edge between two windows with a fingertip, press through a stack, or pull a window back off the shelf.</p>
+    <p>A touchscreen isn't required: a mouse or trackpad does it all too.</p>
+  </div>
+</section>
+
 <section class="band" aria-labelledby="what">
   <h2 class="section-title" id="what">What it does</h2>
   <dl class="principles">
@@ -57,13 +72,43 @@
     <div><dt>Windows find a place</dt><dd>When an app opens, its window joins the layout. When it closes, its neighbors take the room.</dd></div>
     <div><dt>Remembered</dt><dd>One canvas per display, shaped by hand and remembered for the apps you use together. Windows go back to their places after a restart.</dd></div>
     <div><dt>The shelf</dt><dd>Put a window aside without closing it, and bring it back with a click.</dd></div>
-    <div><dt>Stacks and floating</dt><dd>Several windows can share one pane. Float any window above the layout, or keep an app floating for good.</dd></div>
+    <div><dt>Floating</dt><dd>Float any window above the layout, or keep an app floating for good.</dd></div>
     <div><dt>Focus you can see</dt><dd>A focus ring, a spotlight, and focus that can follow your pointer.</dd></div>
     <div><dt>Keys for everything</dt><dd>Keyboard shortcuts for every action, each one yours to change.</dd></div>
     <div><dt>Saved layouts</dt><dd>Keep the arrangements you like and bring one back when you need it.</dd></div>
-    <div><dt>Works with Flick</dt><dd>Throw a window with <a href="https://flick.meaningless.software/">Flick</a>, and Inlay tiles it where it lands.</dd></div>
     <div><dt>Undo</dt><dd>Every change can be undone, and one shortcut turns Inlay off at once.</dd></div>
     <div><dt>On every Mac</dt><dd>Your settings follow you to your other Macs through your own iCloud, in the version you buy from us.</dd></div>
+  </dl>
+</section>
+
+<section class="band ink" aria-labelledby="stacks">
+  <div class="split">
+    <h2 id="stacks">Stack<br>overflow<span class="tile" aria-hidden="true"></span></h2>
+    <p class="lede">Out of room? Put several windows in one place. The ones behind show their edges: point at one and it slides out, press it and it comes to the front. Page through them, or pop one back out into a pane of its own.</p>
+  </div>
+  <figure class="demo stacks">
+    <div class="stage" role="group" aria-label="A desktop with a stack of three windows, two tiled windows and a floating timer"><div class="landing" hidden aria-hidden="true"></div></div>
+    <figcaption>
+      <p class="stage-say" role="status"></p>
+      <div class="stage-foot">
+        <div class="layouts" role="group" aria-label="Add another app">
+          <button type="button" data-with="loom" aria-pressed="false">Add Loom</button>
+          <button type="button" data-with="flick" aria-pressed="false">Add Flick</button>
+          <button type="button" data-again>Start over</button>
+        </div>
+        <label class="lean" hidden>Lean <input type="range" min="-100" max="100" value="0" aria-label="Lean left or right"></label>
+      </div>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="band" aria-labelledby="friends">
+  <h2 class="section-title" id="friends">Better in company</h2>
+  <dl class="principles">
+    <div><dt>With Loom</dt><dd><a href="https://loom.meaningless.software/">Loom</a> knows where your head is, so your stacks get real depth. Lean, and the windows behind lean out on that side. Floating windows stand in front of the tiles, and dialogs nearer still. If you like, lean in close and to one side to pick a window without touching a thing.</dd></div>
+    <div><dt>With Flick</dt><dd>Switch on Work with Inlay in <a href="https://flick.meaningless.software/">Flick</a>, then throw a window, or a whole stack. Flick handles the flight, and Inlay tiles it where it lands.</dd></div>
+    <div><dt>With Flux and Mesh</dt><dd><a href="https://flux.meaningless.software/">Flux</a> draws smoke on your desktop and <a href="https://mesh.meaningless.software/">Mesh</a> draws dots. Inlay knows neither one is a window, and tiles around neither.</dd></div>
+    <div><dt>With all of them</dt><dd><a href="https://nowhere.meaningless.software/">Nowhere</a> keeps every Meaningless app and its settings in one place.</dd></div>
   </dl>
 </section>
 
@@ -94,10 +139,11 @@
   </ul>
 </section>
 
-<section class="band ink split" aria-labelledby="nothing">
-  <h2 id="nothing">Collects<br>nothing.</h2>
+<section class="band ink split" aria-labelledby="harvest">
+  <h2 id="harvest">Nobody's<br>harvest.</h2>
   <div>
-    <p class="lede">Inlay works entirely on your Mac. No accounts, no analytics, no tracking.</p>
+    <p class="lede">A lot of software farms the people who use it. You're not a crop. Inlay collects nothing about you.</p>
+    <p>It works entirely on your Mac. No accounts, no analytics, no tracking.</p>
     <p><a class="go" href="https://meaningless.software/privacy/inlay/">Read the privacy policy</a></p>
   </div>
 </section>
@@ -113,6 +159,7 @@
   <p class="links"><a href="https://meaningless.software/support/inlay/">Support</a> <a href="https://meaningless.software/privacy/inlay/">Privacy</a> <a href="https://meaningless.software/terms/inlay/">Terms</a> <a href="https://meaningless.software/">Meaningless Software</a> <a href="#top">Back to top</a></p>
 </footer>
 <script src="demo.js" defer></script>
+<script src="stacks.js" defer></script>
 <script src="ideas.js" defer></script>
 <script src="nobody.js" defer></script>
 <script src="no-orphans.js" defer></script>

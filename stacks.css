@@ -1,0 +1,39 @@
+/* The stack demo: real elements, so a finger, a pointer and the keyboard all work it (stacks.js). */
+.stage { position: relative; height: clamp(22rem, 42vw, 35rem); max-height: 72svh; border-radius: 10px; background: #1e1e1b; border: 1px solid rgba(245, 243, 235, .22);
+  overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.stacks { margin: clamp(2.5rem, 6vw, 4.5rem) 0 0; }
+.pane.behind .win-name { visibility: hidden; }
+.pane { position: absolute; left: 0; top: 0; }
+.pane.move { transition: transform .32s cubic-bezier(.2, .8, .25, 1), width .32s cubic-bezier(.2, .8, .25, 1), height .32s cubic-bezier(.2, .8, .25, 1); }
+.pane > .win { position: absolute; inset: 0; background: #2b2b27; color: var(--paper); border: 1px solid #4a4a43; border-radius: 9px; overflow: hidden; }
+.pane.behind > .win { background: #37372f; cursor: pointer; }
+.pane.behind.out > .win { background: #4c4c40; }
+.pane.front { cursor: grab; }
+.pane.on > .win { border: 2px solid var(--clover); }
+.pane.held { cursor: grabbing; opacity: .92; }
+.win-bar { display: flex; align-items: center; gap: .5rem; height: 2.5rem; padding: 0 .35rem 0 .75rem; background: rgba(245, 243, 235, .07); font-weight: 800; font-size: .9rem; }
+.pane.on .win-bar { background: linear-gradient(90deg, #7fcf55, #9b46f0); color: var(--ink); }
+.win-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; }
+.win-lines { margin: 1rem; height: 5.5rem; opacity: .1; background: repeating-linear-gradient(var(--paper) 0 6px, transparent 6px 18px); max-width: 80%; }
+.in-list { list-style: none; margin: .5rem 1rem; padding: 0; font-size: .9rem; opacity: .85; } .in-list li { padding: .5rem 0; border-bottom: 1px solid #4a4a43; white-space: nowrap; max-width: none; }
+.in-bars { margin: 1.5rem 1rem; height: 6rem; background: repeating-linear-gradient(90deg, var(--clover) 0 8px, transparent 8px 14px); clip-path: polygon(0 60%, 12% 20%, 25% 70%, 40% 5%, 55% 50%, 70% 15%, 85% 65%, 100% 30%, 100% 100%, 0 100%); }
+.in-days { margin: 1rem; height: 7rem; opacity: .4; background: repeating-linear-gradient(90deg, var(--paper) 0 1px, transparent 1px 14.2%), repeating-linear-gradient(var(--paper) 0 1px, transparent 1px 25%); }
+.pill { display: flex; flex: none; align-items: center; background: var(--ink); color: var(--paper); border-radius: 8px; }
+.pill button { font: 800 .85rem/1 var(--body); color: inherit; background: none; border: 0; min-width: 2rem; height: 2rem; padding: 0 .55rem; cursor: pointer; border-radius: 8px; }
+.pill button:hover { background: rgba(245, 243, 235, .16); }
+.pill button:focus-visible, .stage button:focus-visible { outline: 2px solid var(--clover); outline-offset: -3px; }
+.spine { position: absolute; top: 3rem; width: 1rem; font: 800 .7rem/1rem var(--body); text-align: center; color: var(--clover); }
+.spine.l { left: 2px; } .spine.r { right: 2px; }
+.pane.float > .win { box-shadow: 0 10px 30px rgba(0, 0, 0, .55); background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.pane.float .win-bar { background: rgba(22, 22, 20, .09); }
+.pane.float b { display: block; font: 400 1.9rem/1 var(--display); letter-spacing: -.05em; padding: .7rem .75rem; }
+.landing { position: absolute; left: 0; top: 0; border: 2px dashed var(--clover); border-radius: 9px; background: rgba(127, 207, 85, .16); color: var(--clover); display: grid; place-items: center; font-weight: 800; pointer-events: none; }
+.landing[hidden] { display: none; }
+.stage-foot { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; margin-top: 1rem; }
+.stage-foot .layouts { margin: 0; }
+.lean { display: flex; align-items: center; gap: .75rem; font-weight: 600; }
+.lean[hidden] { display: none; }
+.lean input { width: 11rem; height: 2.75rem; accent-color: var(--clover); }
+.lean input:focus-visible { outline: 2px solid var(--clover); outline-offset: 2px; }
+@media (max-width: 45rem) { .win-bar { padding-left: .5rem; font-size: .8rem; } .pill { position: absolute; left: 50%; bottom: .6rem; transform: translateX(-50%); white-space: nowrap; border: 1px solid #4a4a43; } .pill button { min-width: 2.4rem; height: 2.75rem; padding: 0 .5rem; } }
+@media (prefers-reduced-motion: reduce) { .pane.move { transition: none; } }
