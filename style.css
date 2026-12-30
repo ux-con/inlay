@@ -22,7 +22,10 @@ html { -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.55 var(--body); }
 a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+/* The ring takes the color of the words around a control, not the control's own: a filled button's would vanish. */
+:root { --ring: var(--ink); }
+.band.ink { --ring: var(--paper); }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 5px; }
 .skip { position: absolute; left: -999px; top: .75rem; background: var(--ink); color: var(--paper); padding: .5rem .75rem; z-index: 30; }
 .skip:focus { left: var(--margin); }
 img { max-width: 100%; height: auto; }
@@ -165,3 +168,8 @@ h1, h2, h3, h4, .closing { text-wrap: balance; }
 
 /* A lead paragraph and what follows it. */
 .split .lede + p { margin-top: 1rem; }
+
+/* Pause, for a page that moves by itself (hold.js). */
+.hold { font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: .3rem 0; text-decoration: underline; text-underline-offset: .22em; cursor: pointer; }
+.hold:hover { text-decoration-thickness: 2px; }
+.hold[hidden] { display: none; }

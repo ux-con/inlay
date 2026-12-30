@@ -248,7 +248,9 @@
     else if (was) { EYE = always ? 480 : 600; lookFrom(0, 0); }
   });
   lean.hidden = !on.loom;
-  document.querySelector('[data-again]').addEventListener('click', () => { reset(); leaned = 0; layout(); tell(words()); });
+  document.querySelector('[data-again]').addEventListener('click', () => {
+    cancelAnimationFrame(glideId); glideId = 0; hold = null; moving = null; outline(null);   // a window still in the air lands nowhere
+    reset(); leaned = 0; layout(); tell(words()); });
 
   new ResizeObserver(() => {
     const fx = W ? stage.clientWidth / W : 0, fy = H ? stage.clientHeight / H : 0;

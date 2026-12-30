@@ -8,7 +8,7 @@
   const canvas = document.getElementById("inlay-demo");
   if (!canvas || !canvas.getContext) return;
   const ctx = canvas.getContext("2d");
-  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const still = window.pageStill || matchMedia("(prefers-reduced-motion: reduce)");
   const buttons = [...document.querySelectorAll("[data-layout]")];
 
   const COLS = 6, ROWS = 4, MAX = 10, GAP = 6;
@@ -173,7 +173,11 @@
     if (touched || still.matches || !visible) return;
     tourTimer = setTimeout(() => { pick(TOUR[(tourAt + 1) % TOUR.length], false); scheduleTour(); }, 3200);
   }
-  function stopTour() { touched = true; clearTimeout(tourTimer); }
+  function stopTour() {
+    touched = true; clearTimeout(tourTimer);
+    const k = document.querySelector("[data-hold]"); if (k) { k.dataset.done = 1; k.hidden = true; }   // nothing moves by itself any more
+  }
+  still.addEventListener("change", scheduleTour);
 
   // ---- input --------------------------------------------------------------------------------
   const toLocal = (e) => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
